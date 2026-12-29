@@ -21,6 +21,7 @@ const DEFAULT_SETTINGS: SessionSettings = {
   recordScores: true,
   targetScore: 11,
   winByTwo: true,
+  showLeaderboardCharts: false,
 };
 
 function uid(prefix: string): string {
