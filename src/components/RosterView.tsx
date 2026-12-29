@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link2, Plus, RotateCcw, Unlink, UserPlus } from 'lucide-react';
+import { Link2, Plus, Unlink, UserPlus } from 'lucide-react';
 import { useSessionStore } from '../store/useSessionStore';
 import { getMedianGamesPlayed } from '../utils/matchmaking';
 import { parsePlayerList } from '../utils/parser';
@@ -13,15 +13,12 @@ export function RosterView() {
   const setPlayerTier = useSessionStore((s) => s.setPlayerTier);
   const pairPlayers = useSessionStore((s) => s.pairPlayers);
   const unpairPlayer = useSessionStore((s) => s.unpairPlayer);
-  const updateSettings = useSessionStore((s) => s.updateSettings);
-  const resetSession = useSessionStore((s) => s.resetSession);
 
   const [newName, setNewName] = useState('');
   const [joinMode, setJoinMode] = useState<'zero' | 'median'>('zero');
   const [showBulk, setShowBulk] = useState(false);
   const [bulkText, setBulkText] = useState('');
   const [pairingId, setPairingId] = useState<string | null>(null);
-  const [confirmReset, setConfirmReset] = useState(false);
 
   const medianGames = useMemo(() => getMedianGamesPlayed(session.players), [session.players]);
   const playersById = useMemo(
@@ -278,125 +275,7 @@ export function RosterView() {
         </div>
       </section>
 
-      {/* Settings Toggles */}
-      <section className="divide-y divide-hairline-soft border border-hairline bg-plate">
-        <SettingRow
-          label="Leaderboard charts"
-          active={session.settings.showLeaderboardCharts ?? false}
-          onToggle={() =>
-            updateSettings({
-              showLeaderboardCharts: !(session.settings.showLeaderboardCharts ?? false),
-            })
-          }
-        />
-        <SettingRow
-          label="Record scores"
-          active={session.settings.recordScores ?? true}
-          onToggle={() =>
-            updateSettings({ recordScores: !(session.settings.recordScores ?? true) })
-          }
-        />
-        <div className="drawer" data-open={session.settings.recordScores ?? true}>
-          <div className="drawer-inner divide-y divide-hairline-soft bg-surface-sub">
-            <div className="flex items-center justify-between px-4 py-3">
-              <span className="text-sm font-medium text-ink">Play to</span>
-              <div className="flex items-stretch divide-x divide-hairline border border-hairline bg-plate">
-                {[11, 15, 21].map((pts) => (
-                  <button
-                    key={pts}
-                    type="button"
-                    onClick={() => updateSettings({ targetScore: pts })}
-                    className={`min-w-[40px] px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums cursor-pointer ${
-                      (session.settings.targetScore ?? 11) === pts
-                        ? 'bg-ink text-ink-inv'
-                        : 'text-ink-muted hover:text-ink'
-                    }`}
-                  >
-                    {pts}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <SettingRow
-              label="Win by 2"
-              active={session.settings.winByTwo ?? true}
-              onToggle={() =>
-                updateSettings({ winByTwo: !(session.settings.winByTwo ?? true) })
-              }
-            />
-          </div>
-        </div>
-        <SettingRow
-          label="Auto-fill court"
-          active={session.settings.autoFillFromOnDeck}
-          onToggle={() =>
-            updateSettings({ autoFillFromOnDeck: !session.settings.autoFillFromOnDeck })
-          }
-        />
-        <SettingRow
-          label="Skill tiers (A / B)"
-          active={session.settings.useSkillTiers}
-          onToggle={() => updateSettings({ useSkillTiers: !session.settings.useSkillTiers })}
-        />
-        <div className="flex items-center justify-between px-4 py-3">
-          <span className="text-sm font-medium text-ink">On partner rest</span>
-          <div className="flex items-stretch divide-x divide-hairline border border-hairline bg-paper">
-            <button
-              type="button"
-              onClick={() => updateSettings({ pairHoldPolicy: 'hold' })}
-              className={`px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] cursor-pointer ${
-                session.settings.pairHoldPolicy === 'hold'
-                  ? 'bg-ink text-ink-inv'
-                  : 'text-ink-muted'
-              }`}
-            >
-              Hold
-            </button>
-            <button
-              type="button"
-              onClick={() => updateSettings({ pairHoldPolicy: 'break' })}
-              className={`px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] cursor-pointer ${
-                session.settings.pairHoldPolicy === 'break'
-                  ? 'bg-ink text-ink-inv'
-                  : 'text-ink-muted'
-              }`}
-            >
-              Break
-            </button>
-          </div>
-        </div>
-      </section>
 
-      {/* Reset Session */}
-      <div>
-        {confirmReset ? (
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => setConfirmReset(false)}
-              className="h-11 border border-hairline bg-plate font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              onClick={resetSession}
-              className="h-11 bg-crit-ink font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-inv cursor-pointer"
-            >
-              End &amp; Reset
-            </button>
-          </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setConfirmReset(true)}
-            className="flex h-11 w-full items-center justify-center gap-1.5 border border-hairline bg-plate font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-crit-ink transition-colors duration-100 hover:border-crit-border hover:bg-crit-bg cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
-            New Session
-          </button>
-        )}
-      </div>
     </div>
   );
 }
