@@ -39,6 +39,7 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
   const [now, setNow] = useState(() => Date.now());
   const [pendingWin, setPendingWin] = useState<{ courtId: number; winner: 'A' | 'B' } | null>(null);
   const [loserScoreInput, setLoserScoreInput] = useState('');
+  const [scoreError, setScoreError] = useState('');
 
   const recordScores = session.settings.recordScores ?? true;
   const targetScore = session.settings.targetScore ?? 11;
@@ -83,30 +84,35 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
     }
     setPendingWin({ courtId: court.id, winner });
     setLoserScoreInput('');
+    setScoreError('');
   };
 
   const handleConfirmWin = (court: Court, winner: 'A' | 'B', skipScore: boolean) => {
-    if (skipScore || loserScoreInput.trim() === '') {
+    if (skipScore) {
       finishMatch(court.id, winner);
       setPendingWin(null);
       setLoserScoreInput('');
+      setScoreError('');
       return;
     }
-    const parsedLoser = Number(loserScoreInput);
-    if (!Number.isFinite(parsedLoser) || parsedLoser < 0) {
-      finishMatch(court.id, winner);
-    } else {
-      const loser = Math.floor(parsedLoser);
-      const winScore = computeWinnerScore(loser, targetScore, winByTwo);
-      finishMatch(
-        court.id,
-        winner,
-        winner === 'A' ? winScore : loser,
-        winner === 'B' ? winScore : loser
-      );
+
+    const rawScore = loserScoreInput.trim();
+    if (!/^\\d+$/.test(rawScore) || Number(rawScore) > 99) {
+      setScoreError('Enter a whole number from 0 to 99, or choose Skip.');
+      return;
     }
+
+    const loser = Number(rawScore);
+    const winScore = computeWinnerScore(loser, targetScore, winByTwo);
+    finishMatch(
+      court.id,
+      winner,
+      winner === 'A' ? winScore : loser,
+      winner === 'B' ? winScore : loser
+    );
     setPendingWin(null);
     setLoserScoreInput('');
+    setScoreError('');
   };
 
   const renderMatchTeams = (match: Match, compact = false) => {
@@ -230,10 +236,11 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
 
             const isPending = pendingWin?.courtId === court.id;
             const pendingWinner = isPending ? pendingWin.winner : null;
-            const loserTeam = pendingWinner === 'A' ? 'B' : 'A';
             const parsedLoserPreview =
-              isPending && loserScoreInput.trim() !== '' && Number.isFinite(Number(loserScoreInput)) && Number(loserScoreInput) >= 0
-                ? Math.floor(Number(loserScoreInput))
+              isPending &&
+              /^\\d+$/.test(loserScoreInput.trim()) &&
+              Number(loserScoreInput) <= 99
+                ? Number(loserScoreInput)
                 : null;
             const computedWinPreview =
               parsedLoserPreview !== null
@@ -289,6 +296,7 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                       onClick={() => {
                         setPendingWin(null);
                         setLoserScoreInput('');
+                        setScoreError('');
                       }}
                       className="flex h-10 w-9 shrink-0 items-center justify-center border border-hairline bg-plate text-ink-muted hover:border-ink hover:text-ink cursor-pointer"
                       aria-label="Cancel win"
@@ -297,23 +305,24 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                     </button>
 
                     <div className="flex min-w-0 flex-1 items-center gap-2">
-                      <span
-                        className={`shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] ${
-                          loserTeam === 'B' ? 'text-seal-ink' : 'text-ink'
-                        }`}
-                      >
-                        {loserTeam} score
-                      </span>
+                      <label htmlFor={`loser-score-${court.id}`} className="shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-ink">
+                        Loser score
+                      </label>
                       <input
+                        id={`loser-score-${court.id}`}
                         type="number"
                         inputMode="numeric"
                         min={0}
                         max={99}
+                        step={1}
                         autoFocus
                         placeholder="0"
                         value={loserScoreInput}
-                        onChange={(e) => setLoserScoreInput(e.target.value)}
-                        aria-label={`Team ${loserTeam} score`}
+                        onChange={(e) => {
+                          setLoserScoreInput(e.target.value);
+                          setScoreError('');
+                        }}
+                        aria-label="Loser score"
                         className="h-10 w-14 border border-hairline bg-plate text-center font-mono text-base font-semibold tabular-nums text-ink focus:border-ink"
                       />
                       {computedWinPreview !== null && (
@@ -323,6 +332,11 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                       )}
                     </div>
 
+                    {scoreError && (
+                      <span role="alert" className="text-[10px] font-medium text-crit-ink">
+                        {scoreError}
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={() => handleConfirmWin(court, pendingWinner, true)}
