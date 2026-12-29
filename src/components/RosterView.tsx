@@ -280,31 +280,3 @@ export function RosterView() {
   );
 }
 
-function SettingRow({
-  label,
-  active,
-  onToggle,
-}: {
-  label: string;
-  active: boolean;
-  onToggle: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      className="flex w-full items-center justify-between px-4 py-3 text-left cursor-pointer"
-    >
-      <span className="text-sm font-medium text-ink">{label}</span>
-      <span
-        className={`inline-flex h-7 min-w-[48px] items-center justify-center border font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors duration-100 ${
-          active
-            ? 'border-ink bg-ink text-ink-inv'
-            : 'border-hairline bg-paper text-ink-muted'
-        }`}
-      >
-        {active ? 'On' : 'Off'}
-      </span>
-    </button>
-  );
-}
