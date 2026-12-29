@@ -8,7 +8,7 @@ interface ThemeOrbPickerProps {
 }
 
 // Quarter-circle radial arc fanning down-and-left from upper-right trigger
-const ARC_RADIUS = 104;
+const ARC_RADIUS = 150;
 const START_ANGLE_DEG = 180; // straight left
 const END_ANGLE_DEG = 90; // straight down
 
@@ -110,7 +110,7 @@ export function ThemeOrbPicker({
               title={item.label}
               tabIndex={open ? 0 : -1}
               onClick={(e) => handlePick(item.id, e.currentTarget)}
-              className={`theme-orb absolute right-0 top-0 flex h-9 w-9 items-center justify-center rounded-full border cursor-pointer ${
+              className={`theme-orb absolute right-0 top-0 flex h-8 w-8 items-center justify-center rounded-full border cursor-pointer ${
                 open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
               } ${isActive ? 'ring-2 ring-ink ring-offset-2 ring-offset-paper' : ''}`}
               style={{
