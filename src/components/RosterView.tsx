@@ -60,7 +60,9 @@ export function RosterView() {
       {/* Add Player Plate */}
       <div className="border border-hairline bg-plate">
         <form onSubmit={handleAdd} className="flex border-b border-hairline-soft">
+          <label htmlFor="roster-add-player" className="sr-only">Player name</label>
           <input
+            id="roster-add-player"
             type="text"
             aria-label="Add player name"
             value={newName}
@@ -121,7 +123,9 @@ export function RosterView() {
         <div className="drawer" data-open={showBulk}>
           <div className="drawer-inner">
             <div className="space-y-2 border-t border-hairline-soft p-3">
+              <label htmlFor="bulk-player-names" className="sr-only">Player names, one per line</label>
               <textarea
+                id="bulk-player-names"
                 aria-label="Paste player names"
                 value={bulkText}
                 onChange={(e) => setBulkText(e.target.value)}
