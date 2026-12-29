@@ -56,6 +56,33 @@ export const THEME_LIST: ThemeMeta[] = [
     metaColor: '#141517',
     colorScheme: 'dark',
   },
+  {
+    id: 'dark-court',
+    label: 'Midnight Court',
+    swatchBg: '#101B17',
+    swatchInk: '#E5F0E8',
+    swatchSeal: '#4C9B70',
+    metaColor: '#101B17',
+    colorScheme: 'dark',
+  },
+  {
+    id: 'dark-clay',
+    label: 'Ember Clay',
+    swatchBg: '#211713',
+    swatchInk: '#F3E6DD',
+    swatchSeal: '#C8754F',
+    metaColor: '#211713',
+    colorScheme: 'dark',
+  },
+  {
+    id: 'dark-slate',
+    label: 'Midnight Harbor',
+    swatchBg: '#111B29',
+    swatchInk: '#E4EDF7',
+    swatchSeal: '#5687B8',
+    metaColor: '#111B29',
+    colorScheme: 'dark',
+  },
 ];
 
 const VALID_THEMES = new Set<Theme>(THEME_LIST.map((t) => t.id));
