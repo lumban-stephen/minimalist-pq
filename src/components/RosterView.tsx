@@ -281,6 +281,15 @@ export function RosterView() {
       {/* Settings Toggles */}
       <section className="divide-y divide-hairline-soft border border-hairline bg-plate">
         <SettingRow
+          label="Leaderboard charts"
+          active={session.settings.showLeaderboardCharts ?? false}
+          onToggle={() =>
+            updateSettings({
+              showLeaderboardCharts: !(session.settings.showLeaderboardCharts ?? false),
+            })
+          }
+        />
+        <SettingRow
           label="Record scores"
           active={session.settings.recordScores ?? true}
           onToggle={() =>
