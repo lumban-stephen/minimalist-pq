@@ -182,7 +182,7 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
           </button>
         </div>
 
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {session.courts.map((court, courtIdx) => {
             const match = court.currentMatchId ? matchesById.get(court.currentMatchId) : undefined;
             const staggerStyle = { animationDelay: `${Math.min(courtIdx * 35, 175)}ms` };
