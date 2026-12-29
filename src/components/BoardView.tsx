@@ -16,6 +16,7 @@ export function BoardView() {
   const [editWinner, setEditWinner] = useState<'A' | 'B'>('A');
   const [editScoreA, setEditScoreA] = useState('');
   const [editScoreB, setEditScoreB] = useState('');
+  const [editError, setEditError] = useState('');
 
   const playersById = useMemo(
     () => new Map(session.players.map((p) => [p.id, p])),
@@ -62,21 +63,33 @@ export function BoardView() {
     setEditWinner(m.winner ?? 'A');
     setEditScoreA(typeof m.scoreA === 'number' ? String(m.scoreA) : '');
     setEditScoreB(typeof m.scoreB === 'number' ? String(m.scoreB) : '');
+    setEditError('');
   };
 
   const saveEdit = () => {
     if (!editingMatchId) return;
-    const sA = editScoreA.trim() !== '' ? Number(editScoreA) : undefined;
-    const sB = editScoreB.trim() !== '' ? Number(editScoreB) : undefined;
-    const valid =
-      sA !== undefined && sB !== undefined && Number.isFinite(sA) && Number.isFinite(sB);
+    const rawA = editScoreA.trim();
+    const rawB = editScoreB.trim();
+    const bothEmpty = rawA === '' && rawB === '';
+    const validScores =
+      /^\\d+$/.test(rawA) &&
+      /^\\d+$/.test(rawB) &&
+      Number(rawA) <= 99 &&
+      Number(rawB) <= 99;
+
+    if (!bothEmpty && !validScores) {
+      setEditError('Enter whole-number scores from 0 to 99 for both teams, or clear both.');
+      return;
+    }
+
     updateMatchResult(
       editingMatchId,
       editWinner,
-      valid ? sA : undefined,
-      valid ? sB : undefined
+      bothEmpty ? undefined : Number(rawA),
+      bothEmpty ? undefined : Number(rawB)
     );
     setEditingMatchId(null);
+    setEditError('');
   };
 
   return (
@@ -257,8 +270,14 @@ export function BoardView() {
                             type="number"
                             inputMode="numeric"
                             placeholder="A"
+                            min={0}
+                            max={99}
+                            step={1}
                             value={editScoreA}
-                            onChange={(e) => setEditScoreA(e.target.value)}
+                            onChange={(e) => {
+                              setEditScoreA(e.target.value);
+                              setEditError('');
+                            }}
                             className="h-8 w-12 border border-hairline bg-plate text-center font-mono text-xs font-semibold tabular-nums text-ink"
                           />
                           <span className="font-mono text-xs text-ink-muted">–</span>
@@ -266,13 +285,24 @@ export function BoardView() {
                             type="number"
                             inputMode="numeric"
                             placeholder="B"
+                            min={0}
+                            max={99}
+                            step={1}
                             value={editScoreB}
-                            onChange={(e) => setEditScoreB(e.target.value)}
+                            onChange={(e) => {
+                              setEditScoreB(e.target.value);
+                              setEditError('');
+                            }}
                             className="h-8 w-12 border border-seal-border bg-plate text-center font-mono text-xs font-semibold tabular-nums text-seal-ink"
                           />
                         </div>
                       </div>
 
+                      {editError && (
+                        <p role="alert" className="text-[11px] font-medium text-crit-ink">
+                          {editError}
+                        </p>
+                      )}
                       <div className="flex justify-end gap-1.5">
                         <button
                           type="button"
