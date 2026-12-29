@@ -281,6 +281,43 @@ export function RosterView() {
       {/* Settings Toggles */}
       <section className="divide-y divide-hairline-soft border border-hairline bg-plate">
         <SettingRow
+          label="Record scores"
+          active={session.settings.recordScores ?? true}
+          onToggle={() =>
+            updateSettings({ recordScores: !(session.settings.recordScores ?? true) })
+          }
+        />
+        <div className="drawer" data-open={session.settings.recordScores ?? true}>
+          <div className="drawer-inner divide-y divide-hairline-soft bg-surface-sub">
+            <div className="flex items-center justify-between px-4 py-3">
+              <span className="text-sm font-medium text-ink">Play to</span>
+              <div className="flex items-stretch divide-x divide-hairline border border-hairline bg-plate">
+                {[11, 15, 21].map((pts) => (
+                  <button
+                    key={pts}
+                    type="button"
+                    onClick={() => updateSettings({ targetScore: pts })}
+                    className={`min-w-[40px] px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums cursor-pointer ${
+                      (session.settings.targetScore ?? 11) === pts
+                        ? 'bg-ink text-ink-inv'
+                        : 'text-ink-muted hover:text-ink'
+                    }`}
+                  >
+                    {pts}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <SettingRow
+              label="Win by 2"
+              active={session.settings.winByTwo ?? true}
+              onToggle={() =>
+                updateSettings({ winByTwo: !(session.settings.winByTwo ?? true) })
+              }
+            />
+          </div>
+        </div>
+        <SettingRow
           label="Auto-fill court"
           active={session.settings.autoFillFromOnDeck}
           onToggle={() =>

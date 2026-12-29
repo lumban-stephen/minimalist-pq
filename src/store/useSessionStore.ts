@@ -18,6 +18,9 @@ const DEFAULT_SETTINGS: SessionSettings = {
   pairHoldPolicy: 'hold',
   minGamesForLeaderboard: 3,
   onDeckCount: 2,
+  recordScores: true,
+  targetScore: 11,
+  winByTwo: true,
 };
 
 function uid(prefix: string): string {
@@ -111,7 +114,11 @@ function removeMatchesContaining(
   };
 }
 
-function createInitialSession(names: string[], courtCount: number): Session {
+function createInitialSession(
+  names: string[],
+  courtCount: number,
+  initialSettings?: Partial<SessionSettings>
+): Session {
   const now = Date.now();
   const players: Player[] = names.map((name, i) => ({
     id: uid('p'),
@@ -134,7 +141,7 @@ function createInitialSession(names: string[], courtCount: number): Session {
   }));
 
   const matches: Match[] = [];
-  const settings = { ...DEFAULT_SETTINGS };
+  const settings = { ...DEFAULT_SETTINGS, ...initialSettings };
 
   // Populate initial courts
   for (const court of courts) {
@@ -180,7 +187,11 @@ interface SessionStore {
   showToast: (text: string, canUndo?: boolean) => void;
 
   // Session lifecycle
-  startSession: (names: string[], courtCount: number) => void;
+  startSession: (
+    names: string[],
+    courtCount: number,
+    initialSettings?: Partial<SessionSettings>
+  ) => void;
   resetSession: () => void;
   updateSettings: (partial: Partial<SessionSettings>) => void;
 
@@ -238,10 +249,10 @@ export const useSessionStore = create<SessionStore>()(
       showToast: (text, canUndo = false) =>
         set({ toast: { id: Date.now(), text, canUndo } }),
 
-      startSession: (names, courtCount) => {
+      startSession: (names, courtCount, initialSettings) => {
         const cleanNames = names.map((n) => n.trim()).filter(Boolean);
         if (cleanNames.length < 2) return;
-        const session = createInitialSession(cleanNames, courtCount);
+        const session = createInitialSession(cleanNames, courtCount, initialSettings);
         set({
           session,
           toast: { id: Date.now(), text: `Started with ${cleanNames.length} players` },

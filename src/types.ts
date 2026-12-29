@@ -50,6 +50,9 @@ export interface SessionSettings {
   pairHoldPolicy: 'hold' | 'break';
   minGamesForLeaderboard: number;
   onDeckCount: number;
+  recordScores: boolean;
+  targetScore: number;
+  winByTwo: boolean;
 }
 
 export interface Session {

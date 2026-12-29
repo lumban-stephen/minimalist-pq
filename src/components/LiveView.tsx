@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   Clock,
-  Hash,
   Link2,
   Lock,
   LockOpen,
@@ -12,10 +11,11 @@ import {
   RefreshCw,
   Trash2,
   Unlink,
+  X,
 } from 'lucide-react';
 import { useSessionStore } from '../store/useSessionStore';
 import { buildWaitingQueue } from '../utils/matchmaking';
-import { formatElapsed, formatWaitShort } from '../utils/format';
+import { computeWinnerScore, formatElapsed, formatWaitShort } from '../utils/format';
 import { PlayerChip } from './PlayerChip';
 import type { Court, Match, Player } from '../types';
 
@@ -37,8 +37,12 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
   const unpairPlayer = useSessionStore((s) => s.unpairPlayer);
 
   const [now, setNow] = useState(() => Date.now());
-  const [openScoreCourt, setOpenScoreCourt] = useState<number | null>(null);
-  const [scoreInputs, setScoreInputs] = useState<Record<number, { a: string; b: string }>>({});
+  const [pendingWin, setPendingWin] = useState<{ courtId: number; winner: 'A' | 'B' } | null>(null);
+  const [loserScoreInput, setLoserScoreInput] = useState('');
+
+  const recordScores = session.settings.recordScores ?? true;
+  const targetScore = session.settings.targetScore ?? 11;
+  const winByTwo = session.settings.winByTwo ?? true;
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
@@ -72,29 +76,37 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
   const isSelected = (id: string) => selectedPlayerId === id;
   const isPairSelected = (id: string) => Boolean(selectedPartnerId && selectedPartnerId === id);
 
-  const handleFinish = (court: Court, winner: 'A' | 'B') => {
-    const raw = scoreInputs[court.id];
-    const parsedA = raw?.a !== undefined && raw.a.trim() !== '' ? Number(raw.a) : undefined;
-    const parsedB = raw?.b !== undefined && raw.b.trim() !== '' ? Number(raw.b) : undefined;
-    const validScores =
-      parsedA !== undefined &&
-      parsedB !== undefined &&
-      Number.isFinite(parsedA) &&
-      Number.isFinite(parsedB);
+  const handleWinTap = (court: Court, winner: 'A' | 'B') => {
+    if (!recordScores) {
+      finishMatch(court.id, winner);
+      return;
+    }
+    setPendingWin({ courtId: court.id, winner });
+    setLoserScoreInput('');
+  };
 
-    finishMatch(
-      court.id,
-      winner,
-      validScores ? parsedA : undefined,
-      validScores ? parsedB : undefined
-    );
-
-    setScoreInputs((prev) => {
-      const next = { ...prev };
-      delete next[court.id];
-      return next;
-    });
-    if (openScoreCourt === court.id) setOpenScoreCourt(null);
+  const handleConfirmWin = (court: Court, winner: 'A' | 'B', skipScore: boolean) => {
+    if (skipScore || loserScoreInput.trim() === '') {
+      finishMatch(court.id, winner);
+      setPendingWin(null);
+      setLoserScoreInput('');
+      return;
+    }
+    const parsedLoser = Number(loserScoreInput);
+    if (!Number.isFinite(parsedLoser) || parsedLoser < 0) {
+      finishMatch(court.id, winner);
+    } else {
+      const loser = Math.floor(parsedLoser);
+      const winScore = computeWinnerScore(loser, targetScore, winByTwo);
+      finishMatch(
+        court.id,
+        winner,
+        winner === 'A' ? winScore : loser,
+        winner === 'B' ? winScore : loser
+      );
+    }
+    setPendingWin(null);
+    setLoserScoreInput('');
   };
 
   const renderMatchTeams = (match: Match, compact = false) => {
@@ -216,8 +228,17 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
               );
             }
 
-            const scoreOpen = openScoreCourt === court.id;
-            const currentScore = scoreInputs[court.id] ?? { a: '', b: '' };
+            const isPending = pendingWin?.courtId === court.id;
+            const pendingWinner = isPending ? pendingWin.winner : null;
+            const loserTeam = pendingWinner === 'A' ? 'B' : 'A';
+            const parsedLoserPreview =
+              isPending && loserScoreInput.trim() !== '' && Number.isFinite(Number(loserScoreInput)) && Number(loserScoreInput) >= 0
+                ? Math.floor(Number(loserScoreInput))
+                : null;
+            const computedWinPreview =
+              parsedLoserPreview !== null
+                ? computeWinnerScore(parsedLoserPreview, targetScore, winByTwo)
+                : null;
 
             return (
               <article
@@ -239,98 +260,107 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1">
+                  {session.courts.length > 1 && (
                     <button
                       type="button"
-                      onClick={() => setOpenScoreCourt(scoreOpen ? null : court.id)}
-                      className={`inline-flex h-8 items-center gap-1 border px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors duration-100 cursor-pointer ${
-                        scoreOpen
-                          ? 'border-ink bg-ink text-ink-inv'
-                          : 'border-hairline bg-plate text-ink hover:border-ink'
-                      }`}
-                      title="Score"
+                      onClick={() => removeCourt(court.id)}
+                      className="flex h-8 w-8 items-center justify-center border border-transparent text-ink-muted transition-colors duration-100 hover:border-crit-border hover:text-crit-ink cursor-pointer"
+                      aria-label={`Remove ${court.label}`}
                     >
-                      <Hash className="h-3 w-3" strokeWidth={1.75} />
-                      Score
+                      <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                     </button>
-                    {session.courts.length > 1 && (
-                      <button
-                        type="button"
-                        onClick={() => removeCourt(court.id)}
-                        className="flex h-8 w-8 items-center justify-center border border-transparent text-ink-muted transition-colors duration-100 hover:border-crit-border hover:text-crit-ink cursor-pointer"
-                        aria-label={`Remove ${court.label}`}
-                      >
-                        <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      </button>
-                    )}
-                  </div>
+                  )}
                 </div>
 
                 {/* Teams Grid */}
                 {renderMatchTeams(match)}
 
-                {/* Optional Score Row */}
-                <div className="drawer" data-open={scoreOpen}>
-                  <div className="drawer-inner">
-                    <div className="flex items-center justify-center gap-3 border-t border-hairline-soft bg-paper px-3 py-2.5">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
-                        A
-                      </span>
-                      <input
-                        type="number"
-                        inputMode="numeric"
-                        min={0}
-                        max={99}
-                        placeholder="0"
-                        value={currentScore.a}
-                        onChange={(e) =>
-                          setScoreInputs((prev) => ({
-                            ...prev,
-                            [court.id]: { ...currentScore, a: e.target.value },
-                          }))
-                        }
-                        className="h-10 w-16 border border-hairline bg-plate text-center font-mono text-base font-semibold tabular-nums text-ink focus:border-ink"
-                      />
-                      <span className="font-mono text-xs text-ink-muted">–</span>
-                      <input
-                        type="number"
-                        inputMode="numeric"
-                        min={0}
-                        max={99}
-                        placeholder="0"
-                        value={currentScore.b}
-                        onChange={(e) =>
-                          setScoreInputs((prev) => ({
-                            ...prev,
-                            [court.id]: { ...currentScore, b: e.target.value },
-                          }))
-                        }
-                        className="h-10 w-16 border border-seal-border bg-plate text-center font-mono text-base font-semibold tabular-nums text-seal-ink focus:border-seal-border"
-                      />
-                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-seal-ink">
-                        B
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                {/* Win Action Strip / Single-Box Loser Score Entry */}
+                {isPending && pendingWinner ? (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      handleConfirmWin(court, pendingWinner, false);
+                    }}
+                    className="view-enter flex items-center gap-2 border-t border-hairline bg-surface-sub px-2.5 py-2"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPendingWin(null);
+                        setLoserScoreInput('');
+                      }}
+                      className="flex h-10 w-9 shrink-0 items-center justify-center border border-hairline bg-plate text-ink-muted hover:border-ink hover:text-ink cursor-pointer"
+                      aria-label="Cancel win"
+                    >
+                      <X className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </button>
 
-                {/* Win Action Strip */}
-                <div className="grid grid-cols-2 divide-x divide-plate border-t border-hairline">
-                  <button
-                    type="button"
-                    onClick={() => handleFinish(court, 'A')}
-                    className="stamp-press flex h-11 items-center justify-center bg-ink font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-inv hover:opacity-90 cursor-pointer"
-                  >
-                    A Won
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleFinish(court, 'B')}
-                    className="stamp-press flex h-11 items-center justify-center bg-team-b-btn font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-team-b-btn-ink hover:opacity-90 cursor-pointer"
-                  >
-                    B Won
-                  </button>
-                </div>
+                    <div className="flex min-w-0 flex-1 items-center gap-2">
+                      <span
+                        className={`shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] ${
+                          loserTeam === 'B' ? 'text-seal-ink' : 'text-ink'
+                        }`}
+                      >
+                        {loserTeam} score
+                      </span>
+                      <input
+                        type="number"
+                        inputMode="numeric"
+                        min={0}
+                        max={99}
+                        autoFocus
+                        placeholder="0"
+                        value={loserScoreInput}
+                        onChange={(e) => setLoserScoreInput(e.target.value)}
+                        aria-label={`Team ${loserTeam} score`}
+                        className="h-10 w-14 border border-hairline bg-plate text-center font-mono text-base font-semibold tabular-nums text-ink focus:border-ink"
+                      />
+                      {computedWinPreview !== null && (
+                        <span className="hidden font-mono text-xs font-semibold tabular-nums text-ink-muted sm:inline">
+                          {computedWinPreview}–{parsedLoserPreview}
+                        </span>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleConfirmWin(court, pendingWinner, true)}
+                      className="stamp-press h-10 shrink-0 border border-hairline bg-plate px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink-muted hover:border-ink hover:text-ink cursor-pointer"
+                    >
+                      Skip
+                    </button>
+                    <button
+                      type="submit"
+                      className={`stamp-press h-10 shrink-0 px-3 font-mono text-[10px] font-medium uppercase tracking-[0.1em] cursor-pointer ${
+                        pendingWinner === 'A'
+                          ? 'bg-ink text-ink-inv hover:opacity-90'
+                          : 'bg-team-b-btn text-team-b-btn-ink hover:opacity-90'
+                      }`}
+                    >
+                      {computedWinPreview !== null
+                        ? `${computedWinPreview}–${parsedLoserPreview}`
+                        : 'Save'}
+                    </button>
+                  </form>
+                ) : (
+                  <div className="grid grid-cols-2 divide-x divide-plate border-t border-hairline">
+                    <button
+                      type="button"
+                      onClick={() => handleWinTap(court, 'A')}
+                      className="stamp-press flex h-11 items-center justify-center bg-ink font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-inv hover:opacity-90 cursor-pointer"
+                    >
+                      A Won
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleWinTap(court, 'B')}
+                      className="stamp-press flex h-11 items-center justify-center bg-team-b-btn font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-team-b-btn-ink hover:opacity-90 cursor-pointer"
+                    >
+                      B Won
+                    </button>
+                  </div>
+                )}
               </article>
             );
           })}

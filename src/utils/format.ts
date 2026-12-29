@@ -1,5 +1,18 @@
 import type { LeaderboardSort, Player } from '../types';
 
+export function computeWinnerScore(
+  loserScore: number,
+  targetScore = 11,
+  winByTwo = true
+): number {
+  const safeLoser = Math.max(0, Math.floor(loserScore));
+  const safeTarget = Math.max(1, Math.floor(targetScore));
+  if (!winByTwo) {
+    return safeLoser >= safeTarget ? safeLoser + 1 : safeTarget;
+  }
+  return safeLoser >= safeTarget - 1 ? safeLoser + 2 : safeTarget;
+}
+
 export function formatElapsed(startedAt: number | null, now: number): string {
   if (!startedAt) return '0:00';
   const totalSec = Math.max(0, Math.floor((now - startedAt) / 1000));

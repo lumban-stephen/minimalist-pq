@@ -33,6 +33,7 @@ export function SetupView({ theme, onToggleTheme }: SetupViewProps) {
   const startSession = useSessionStore((s) => s.startSession);
   const [rawText, setRawText] = useState('');
   const [courtCount, setCourtCount] = useState(2);
+  const [recordScores, setRecordScores] = useState(true);
   const [showReclub, setShowReclub] = useState(false);
   const [reclubUrl, setReclubUrl] = useState('');
   const [reclubLoading, setReclubLoading] = useState(false);
@@ -81,7 +82,7 @@ export function SetupView({ theme, onToggleTheme }: SetupViewProps) {
 
   const handleStart = () => {
     if (!canStart) return;
-    startSession(parsedNames, courtCount);
+    startSession(parsedNames, courtCount, { recordScores });
   };
 
   return (
@@ -252,6 +253,24 @@ export function SetupView({ theme, onToggleTheme }: SetupViewProps) {
               </button>
             </div>
           </div>
+
+          {/* Record Scores Toggle */}
+          <button
+            type="button"
+            onClick={() => setRecordScores((v) => !v)}
+            className="flex w-full items-center justify-between border-t border-hairline-soft bg-surface-sub px-4 py-3 text-left cursor-pointer"
+          >
+            <span className="font-mono-label text-ink">Record scores</span>
+            <span
+              className={`inline-flex h-7 min-w-[48px] items-center justify-center border font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors duration-100 ${
+                recordScores
+                  ? 'border-ink bg-ink text-ink-inv'
+                  : 'border-hairline bg-plate text-ink-muted'
+              }`}
+            >
+              {recordScores ? 'On' : 'Off'}
+            </span>
+          </button>
         </div>
       </div>
 
