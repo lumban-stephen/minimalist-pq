@@ -592,9 +592,6 @@ input[type="number"] {
   box-shadow: 0 8px 26px rgba(20, 35, 26, .045);
 }
 
-.app-main .reg-plate {
-  padding: 1rem;
-}
 
 .app-main button {
   border-radius: 12px;
