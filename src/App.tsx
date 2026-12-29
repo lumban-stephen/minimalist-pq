@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Moon, Sun, Undo2 } from 'lucide-react';
+import { Undo2 } from 'lucide-react';
 import { useSessionStore } from './store/useSessionStore';
 import { applyTheme, getInitialTheme, type Theme } from './utils/theme';
 import { SetupView } from './components/SetupView';
@@ -7,6 +7,7 @@ import { LiveView } from './components/LiveView';
 import { BoardView } from './components/BoardView';
 import { RosterView } from './components/RosterView';
 import { ToastBar } from './components/ToastBar';
+import { ThemeOrbPicker } from './components/ThemeOrbPicker';
 
 type Tab = 'live' | 'board' | 'roster';
 
@@ -25,12 +26,8 @@ export default function App() {
     applyTheme(theme);
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
   if (!session) {
-    return <SetupView theme={theme} onToggleTheme={toggleTheme} />;
+    return <SetupView theme={theme} onSelectTheme={setTheme} />;
   }
 
   const playersById = new Map(session.players.map((p) => [p.id, p]));
@@ -111,19 +108,6 @@ export default function App() {
           <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
-              onClick={toggleTheme}
-              className="stamp-press stamp-press-icon flex h-10 w-10 items-center justify-center border border-hairline bg-plate text-ink hover:bg-ink hover:text-ink-inv cursor-pointer"
-              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              {theme === 'dark' ? (
-                <Sun className="h-4 w-4" strokeWidth={1.75} />
-              ) : (
-                <Moon className="h-4 w-4" strokeWidth={1.75} />
-              )}
-            </button>
-            <button
-              type="button"
               disabled={!canUndo}
               onClick={undoLast}
               className="stamp-press stamp-press-icon flex h-10 w-10 items-center justify-center border border-hairline bg-plate text-ink hover:bg-ink hover:text-ink-inv disabled:opacity-30 disabled:hover:bg-plate disabled:hover:text-ink cursor-pointer"
@@ -132,6 +116,7 @@ export default function App() {
             >
               <Undo2 className="h-4 w-4" strokeWidth={1.75} />
             </button>
+            <ThemeOrbPicker theme={theme} onSelectTheme={setTheme} />
           </div>
         </div>
       </header>

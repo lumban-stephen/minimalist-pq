@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Download, Link2, Minus, Moon, Plus, Sun } from 'lucide-react';
+import { ArrowRight, Download, Link2, Minus, Plus } from 'lucide-react';
 import { parsePlayerList, tryImportReclubUrl } from '../utils/parser';
 import { useSessionStore } from '../store/useSessionStore';
+import { ThemeOrbPicker } from './ThemeOrbPicker';
 import type { Theme } from '../utils/theme';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -11,7 +12,7 @@ interface BeforeInstallPromptEvent extends Event {
 
 interface SetupViewProps {
   theme: Theme;
-  onToggleTheme: () => void;
+  onSelectTheme: (theme: Theme) => void;
 }
 
 const DEMO_PLAYERS = [
@@ -29,7 +30,7 @@ const DEMO_PLAYERS = [
   '12. Lara',
 ].join('\n');
 
-export function SetupView({ theme, onToggleTheme }: SetupViewProps) {
+export function SetupView({ theme, onSelectTheme }: SetupViewProps) {
   const startSession = useSessionStore((s) => s.startSession);
   const [rawText, setRawText] = useState('');
   const [courtCount, setCourtCount] = useState(2);
@@ -108,24 +109,12 @@ export function SetupView({ theme, onToggleTheme }: SetupViewProps) {
               )}
               <button
                 type="button"
-                onClick={onToggleTheme}
-                className="stamp-press stamp-press-icon flex h-9 w-9 items-center justify-center border border-hairline bg-plate text-ink hover:border-ink cursor-pointer"
-                title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              >
-                {theme === 'dark' ? (
-                  <Sun className="h-3.5 w-3.5" strokeWidth={1.75} />
-                ) : (
-                  <Moon className="h-3.5 w-3.5" strokeWidth={1.75} />
-                )}
-              </button>
-              <button
-                type="button"
                 onClick={() => setRawText(DEMO_PLAYERS)}
                 className="stamp-press inline-flex h-9 items-center gap-1.5 border border-ink bg-plate px-3 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink hover:bg-ink hover:text-ink-inv cursor-pointer"
               >
                 Demo 12
               </button>
+              <ThemeOrbPicker theme={theme} onSelectTheme={onSelectTheme} size="sm" />
             </div>
           </div>
 

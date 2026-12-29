@@ -26,13 +26,21 @@
     <script>
       (function () {
         try {
+          var metaColors = {
+            paper: '#F5F4F6',
+            court: '#F1F5F2',
+            clay: '#F7F1EB',
+            slate: '#EFF3F7',
+            dark: '#141517',
+          };
           var t = localStorage.getItem('minimalist-pq-theme');
-          if (t !== 'light' && t !== 'dark') {
-            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          if (t === 'light') t = 'paper';
+          if (!metaColors[t]) {
+            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'paper';
           }
           document.documentElement.dataset.theme = t;
           var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute('content', t === 'dark' ? '#141517' : '#F5F4F6');
+          if (m) m.setAttribute('content', metaColors[t]);
         } catch (e) {}
       })();
     </script>

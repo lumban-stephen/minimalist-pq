@@ -67,6 +67,96 @@
   --theme-header-board-text: #dcddf3;
 }
 
+:root[data-theme="court"] {
+  color-scheme: light;
+  --theme-paper: #f1f5f2;
+  --theme-paper-warm: #f6f8f4;
+  --theme-paper-cool: #e5efe8;
+  --theme-plate: #fafcfa;
+  --theme-surface-sub: #edf3ef;
+  --theme-surface-hover: #e1eae4;
+  --theme-surface-input: #f4f7f5;
+  --theme-surface-disabled: #e2e8e4;
+  --theme-ink: #14261e;
+  --theme-ink-hover: #1f3b2e;
+  --theme-ink-inv: #fafcfa;
+  --theme-ink-muted: #41594e;
+  --theme-hairline: #bcc9c0;
+  --theme-hairline-soft: #d4ded7;
+  --theme-hairline-dashed: #8ca092;
+  --theme-seal: #cfe5d7;
+  --theme-seal-soft: #e6f2ea;
+  --theme-seal-ink: #144d34;
+  --theme-seal-border: #82b296;
+  --theme-team-b-btn: #1c5c40;
+  --theme-team-b-btn-hover: #154932;
+  --theme-team-b-btn-ink: #fafcfa;
+  --theme-crosshair: rgba(20, 38, 30, 0.5);
+  --theme-dot: rgba(20, 38, 30, 0.22);
+  --theme-header-bg: rgba(241, 245, 242, 0.94);
+  --theme-header-board-text: #cfe5d7;
+}
+
+:root[data-theme="clay"] {
+  color-scheme: light;
+  --theme-paper: #f7f1eb;
+  --theme-paper-warm: #faf5ef;
+  --theme-paper-cool: #efe6dc;
+  --theme-plate: #fdfaf7;
+  --theme-surface-sub: #f2ebe3;
+  --theme-surface-hover: #e8ddd1;
+  --theme-surface-input: #f8f3ee;
+  --theme-surface-disabled: #e7dfd6;
+  --theme-ink: #261a16;
+  --theme-ink-hover: #3b2822;
+  --theme-ink-inv: #fdfaf7;
+  --theme-ink-muted: #614d45;
+  --theme-hairline: #cfc1b5;
+  --theme-hairline-soft: #e2d8ce;
+  --theme-hairline-dashed: #a89587;
+  --theme-seal: #f0d5c8;
+  --theme-seal-soft: #f7e9e1;
+  --theme-seal-ink: #7d2e19;
+  --theme-seal-border: #ca957d;
+  --theme-team-b-btn: #8f3920;
+  --theme-team-b-btn-hover: #742c17;
+  --theme-team-b-btn-ink: #fdfaf7;
+  --theme-crosshair: rgba(38, 26, 22, 0.5);
+  --theme-dot: rgba(38, 26, 22, 0.22);
+  --theme-header-bg: rgba(247, 241, 235, 0.94);
+  --theme-header-board-text: #f0d5c8;
+}
+
+:root[data-theme="slate"] {
+  color-scheme: light;
+  --theme-paper: #eff3f7;
+  --theme-paper-warm: #f4f6f9;
+  --theme-paper-cool: #e3ecf3;
+  --theme-plate: #f9fbfd;
+  --theme-surface-sub: #eaf0f5;
+  --theme-surface-hover: #dde6ee;
+  --theme-surface-input: #f2f6f9;
+  --theme-surface-disabled: #dfe6ec;
+  --theme-ink: #132234;
+  --theme-ink-hover: #1d344e;
+  --theme-ink-inv: #f9fbfd;
+  --theme-ink-muted: #465a70;
+  --theme-hairline: #bac7d4;
+  --theme-hairline-soft: #d3dde6;
+  --theme-hairline-dashed: #889cb0;
+  --theme-seal: #cee0f2;
+  --theme-seal-soft: #e5eff8;
+  --theme-seal-ink: #164572;
+  --theme-seal-border: #85add1;
+  --theme-team-b-btn: #1a4d7d;
+  --theme-team-b-btn-hover: #133b61;
+  --theme-team-b-btn-ink: #f9fbfd;
+  --theme-crosshair: rgba(19, 34, 52, 0.5);
+  --theme-dot: rgba(19, 34, 52, 0.22);
+  --theme-header-bg: rgba(239, 243, 247, 0.94);
+  --theme-header-board-text: #cee0f2;
+}
+
 :root[data-theme="dark"] {
   color-scheme: dark;
   --theme-paper: #141517;
@@ -267,6 +357,50 @@ input[type="number"] {
 
 .drawer-inner {
   overflow: hidden;
+}
+
+/* Radial theme orb picker */
+.theme-orb {
+  transition:
+    transform 240ms cubic-bezier(0.19, 1, 0.22, 1),
+    opacity 160ms ease,
+    box-shadow 120ms ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.theme-orb:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.theme-orb-backdrop {
+  background-color: rgba(20, 21, 23, 0.14);
+  backdrop-filter: blur(1px);
+  animation: sheet-fade 160ms ease both;
+}
+
+@keyframes sheet-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Smooth radial circle wipe on theme change (when View Transitions API supported) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-radial-reveal 360ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+@keyframes theme-radial-reveal {
+  from {
+    clip-path: circle(0px at var(--reveal-x, 90%) var(--reveal-y, 4%));
+  }
+  to {
+    clip-path: circle(var(--reveal-r, 150vmax) at var(--reveal-x, 90%) var(--reveal-y, 4%));
+  }
 }
 
 /* Safe-area spacing for installed standalone PWAs */
