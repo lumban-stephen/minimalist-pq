@@ -53,6 +53,7 @@ export interface SessionSettings {
   recordScores: boolean;
   targetScore: number;
   winByTwo: boolean;
+  showLeaderboardCharts: boolean;
 }
 
 export interface Session {
