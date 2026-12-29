@@ -1,4 +1,4 @@
-export type Theme = 'paper' | 'dark' | 'court' | 'clay' | 'slate';
+export type Theme = 'paper' | 'dark' | 'court' | 'clay' | 'slate' | 'dark-court' | 'dark-clay' | 'dark-slate';
 
 export interface ThemeMeta {
   id: Theme;
