@@ -97,7 +97,7 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
     }
 
     const rawScore = loserScoreInput.trim();
-    if (!/^\\d+$/.test(rawScore) || Number(rawScore) > 99) {
+    if (!/^\d+$/.test(rawScore) || Number(rawScore) > 99) {
       setScoreError('Enter a whole number from 0 to 99, or choose Skip.');
       return;
     }
@@ -238,7 +238,7 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
             const pendingWinner = isPending ? pendingWin.winner : null;
             const parsedLoserPreview =
               isPending &&
-              /^\\d+$/.test(loserScoreInput.trim()) &&
+              /^\d+$/.test(loserScoreInput.trim()) &&
               Number(loserScoreInput) <= 99
                 ? Number(loserScoreInput)
                 : null;
