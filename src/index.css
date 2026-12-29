@@ -4,37 +4,118 @@
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-paper: #f5f4f6;
-  --color-paper-warm: #faf6f5;
-  --color-paper-cool: #eef3ef;
-  --color-plate: #fcfcfb;
-  --color-ink: #16181a;
-  --color-ink-muted: #4f5256;
-  --color-hairline: #c9c7c4;
-  --color-hairline-soft: #dfddda;
-  --color-seal: #dcddf3;
-  --color-seal-ink: #1e2356;
-  --color-seal-border: #9da2cf;
-  --color-warn-bg: #fdf1e6;
-  --color-warn-ink: #8a3610;
-  --color-warn-border: #c97a46;
-  --color-crit-bg: #fcecec;
-  --color-crit-ink: #8c1d1d;
-  --color-crit-border: #c66868;
+  --color-paper: var(--theme-paper);
+  --color-plate: var(--theme-plate);
+  --color-surface-sub: var(--theme-surface-sub);
+  --color-surface-hover: var(--theme-surface-hover);
+  --color-surface-input: var(--theme-surface-input);
+  --color-surface-disabled: var(--theme-surface-disabled);
+  --color-ink: var(--theme-ink);
+  --color-ink-inv: var(--theme-ink-inv);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-hairline: var(--theme-hairline);
+  --color-hairline-soft: var(--theme-hairline-soft);
+  --color-hairline-dashed: var(--theme-hairline-dashed);
+  --color-seal: var(--theme-seal);
+  --color-seal-soft: var(--theme-seal-soft);
+  --color-seal-ink: var(--theme-seal-ink);
+  --color-seal-border: var(--theme-seal-border);
+  --color-team-b-btn: var(--theme-team-b-btn);
+  --color-team-b-btn-hover: var(--theme-team-b-btn-hover);
+  --color-team-b-btn-ink: var(--theme-team-b-btn-ink);
+  --color-warn-bg: var(--theme-warn-bg);
+  --color-warn-ink: var(--theme-warn-ink);
+  --color-warn-border: var(--theme-warn-border);
+  --color-crit-bg: var(--theme-crit-bg);
+  --color-crit-ink: var(--theme-crit-ink);
+  --color-crit-border: var(--theme-crit-border);
+}
+
+:root {
+  color-scheme: light;
+  --theme-paper: #f5f4f6;
+  --theme-paper-warm: #faf6f5;
+  --theme-paper-cool: #eef3ef;
+  --theme-plate: #fcfcfb;
+  --theme-surface-sub: #f8f7f8;
+  --theme-surface-hover: #ecebed;
+  --theme-surface-input: #f8f7f8;
+  --theme-surface-disabled: #e8e7e9;
+  --theme-ink: #16181a;
+  --theme-ink-hover: #2a2d31;
+  --theme-ink-inv: #fcfcfb;
+  --theme-ink-muted: #4f5256;
+  --theme-hairline: #c9c7c4;
+  --theme-hairline-soft: #dfddda;
+  --theme-hairline-dashed: #9d9a96;
+  --theme-seal: #dcddf3;
+  --theme-seal-soft: #eceef9;
+  --theme-seal-ink: #1e2356;
+  --theme-seal-border: #9da2cf;
+  --theme-team-b-btn: #1e2356;
+  --theme-team-b-btn-hover: #2d3476;
+  --theme-team-b-btn-ink: #fcfcfb;
+  --theme-warn-bg: #fdf1e6;
+  --theme-warn-ink: #8a3610;
+  --theme-warn-border: #c97a46;
+  --theme-crit-bg: #fcecec;
+  --theme-crit-ink: #8c1d1d;
+  --theme-crit-border: #c66868;
+  --theme-crosshair: rgba(22, 24, 26, 0.55);
+  --theme-dot: rgba(22, 24, 26, 0.22);
+  --theme-header-bg: rgba(245, 244, 246, 0.94);
+  --theme-header-board-text: #dcddf3;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-paper: #141517;
+  --theme-paper-warm: #1b1918;
+  --theme-paper-cool: #121714;
+  --theme-plate: #1b1d20;
+  --theme-surface-sub: #212428;
+  --theme-surface-hover: #292d32;
+  --theme-surface-input: #17191c;
+  --theme-surface-disabled: #23262a;
+  --theme-ink: #eceae6;
+  --theme-ink-hover: #d8d5cf;
+  --theme-ink-inv: #141517;
+  --theme-ink-muted: #a3a09c;
+  --theme-hairline: #3a3d42;
+  --theme-hairline-soft: #2b2e33;
+  --theme-hairline-dashed: #555961;
+  --theme-seal: #272c4d;
+  --theme-seal-soft: #212540;
+  --theme-seal-ink: #dcddf3;
+  --theme-seal-border: #555c94;
+  --theme-team-b-btn: #3a4388;
+  --theme-team-b-btn-hover: #4752a3;
+  --theme-team-b-btn-ink: #f4f5fc;
+  --theme-warn-bg: #312015;
+  --theme-warn-ink: #f2b48c;
+  --theme-warn-border: #91522b;
+  --theme-crit-bg: #341a1b;
+  --theme-crit-ink: #f09e9e;
+  --theme-crit-border: #9c4646;
+  --theme-crosshair: rgba(236, 234, 230, 0.45);
+  --theme-dot: rgba(236, 234, 230, 0.2);
+  --theme-header-bg: rgba(20, 21, 23, 0.94);
+  --theme-header-board-text: #c7caf0;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--theme-paper);
+    color: var(--theme-ink);
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
     min-height: 100dvh;
     overscroll-behavior-y: contain;
-    caret-color: var(--color-ink);
+    color: var(--theme-ink);
+    caret-color: var(--theme-ink);
   }
 
   .tabular-nums {
@@ -50,12 +131,12 @@
   }
 }
 
-/* Uncoated near-white stock drifting subtly warm to cool sage */
+/* Uncoated stock drifting subtly warm to cool sage */
 .paper-ground {
-  background-color: var(--color-paper);
+  background-color: var(--theme-paper);
   background-image:
-    radial-gradient(ellipse 90% 55% at 0% 0%, #faf6f5 0%, rgba(250, 246, 245, 0) 70%),
-    radial-gradient(ellipse 85% 60% at 100% 100%, #eef3ef 0%, rgba(238, 243, 239, 0) 70%);
+    radial-gradient(ellipse 90% 55% at 0% 0%, var(--theme-paper-warm) 0%, transparent 70%),
+    radial-gradient(ellipse 85% 60% at 100% 100%, var(--theme-paper-cool) 0%, transparent 70%);
   background-attachment: fixed;
 }
 
@@ -71,7 +152,7 @@
   font-family: var(--font-mono);
   font-size: 10px;
   line-height: 1;
-  color: rgba(22, 24, 26, 0.55);
+  color: var(--theme-crosshair);
   pointer-events: none;
   user-select: none;
 }
@@ -86,9 +167,9 @@
   right: -4px;
 }
 
-/* Hairline dot-matrix texture for quiet empty/setup regions */
+/* Hairline dot-matrix texture for quiet header space */
 .dot-matrix {
-  background-image: radial-gradient(rgba(22, 24, 26, 0.22) 1px, transparent 1px);
+  background-image: radial-gradient(var(--theme-dot) 1px, transparent 1px);
   background-size: 8px 8px;
 }
 
@@ -108,13 +189,13 @@ input[type="number"] {
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--theme-ink);
     outline-offset: 2px;
   }
 
   ::selection {
-    background-color: var(--color-seal);
-    color: var(--color-seal-ink);
+    background-color: var(--theme-seal);
+    color: var(--theme-seal-ink);
   }
 }
 
@@ -138,15 +219,6 @@ input[type="number"] {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes stamp-pop {
-  0% {
-    transform: scale(0.96);
-  }
-  100% {
-    transform: scale(1);
   }
 }
 

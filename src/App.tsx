@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { Undo2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Moon, Sun, Undo2 } from 'lucide-react';
 import { useSessionStore } from './store/useSessionStore';
+import { applyTheme, getInitialTheme, type Theme } from './utils/theme';
 import { SetupView } from './components/SetupView';
 import { LiveView } from './components/LiveView';
 import { BoardView } from './components/BoardView';
@@ -18,9 +19,18 @@ export default function App() {
 
   const [tab, setTab] = useState<Tab>('live');
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   if (!session) {
-    return <SetupView />;
+    return <SetupView theme={theme} onToggleTheme={toggleTheme} />;
   }
 
   const playersById = new Map(session.players.map((p) => [p.id, p]));
@@ -54,16 +64,19 @@ export default function App() {
   const canUndo = session.undoStack.length > 0;
 
   return (
-    <div className="min-h-[100dvh] text-[#16181A]">
+    <div className="min-h-[100dvh] text-ink">
       {/* Sticky Hairline Header */}
-      <header className="safe-top sticky top-0 z-30 border-b border-[#C9C7C4] bg-[#F5F4F6]/95 backdrop-blur-sm">
+      <header
+        className="safe-top sticky top-0 z-30 border-b border-hairline backdrop-blur-sm"
+        style={{ backgroundColor: 'var(--theme-header-bg)' }}
+      >
         <div className="mx-auto flex h-16 max-w-lg items-center justify-between gap-2 px-4">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#16181A] bg-[#FCFCFB] font-mono text-[11px] font-semibold tracking-tight text-[#16181A]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink bg-plate font-mono text-[11px] font-semibold tracking-tight text-ink">
             PQ
           </div>
 
           <nav
-            className="flex h-10 items-stretch divide-x divide-[#C9C7C4] border border-[#C9C7C4] bg-[#FCFCFB]"
+            className="flex h-10 items-stretch divide-x divide-hairline border border-hairline bg-plate"
             aria-label="Main navigation"
           >
             {(
@@ -83,10 +96,10 @@ export default function App() {
                     setSelectedPlayerId(null);
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative inline-flex items-center px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] transition-colors duration-100 cursor-pointer ${
+                  className={`relative inline-flex items-center px-3 font-mono text-[11px] font-medium uppercase tracking-[0.1em] transition-colors duration-100 cursor-pointer ${
                     active
-                      ? 'bg-[#16181A] text-[#FCFCFB]'
-                      : 'text-[#4F5256] hover:bg-[#ECEBED] hover:text-[#16181A]'
+                      ? 'bg-ink text-ink-inv'
+                      : 'text-ink-muted hover:bg-surface-hover hover:text-ink'
                   }`}
                 >
                   {label}
@@ -95,16 +108,31 @@ export default function App() {
             })}
           </nav>
 
-          <button
-            type="button"
-            disabled={!canUndo}
-            onClick={undoLast}
-            className="stamp-press stamp-press-icon flex h-10 w-10 shrink-0 items-center justify-center border border-[#C9C7C4] bg-[#FCFCFB] text-[#16181A] hover:bg-[#16181A] hover:text-[#FCFCFB] disabled:opacity-30 disabled:hover:bg-[#FCFCFB] disabled:hover:text-[#16181A] cursor-pointer"
-            title="Undo"
-            aria-label="Undo last action"
-          >
-            <Undo2 className="h-4 w-4" strokeWidth={1.75} />
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="stamp-press stamp-press-icon flex h-10 w-10 items-center justify-center border border-hairline bg-plate text-ink hover:bg-ink hover:text-ink-inv cursor-pointer"
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4" strokeWidth={1.75} />
+              ) : (
+                <Moon className="h-4 w-4" strokeWidth={1.75} />
+              )}
+            </button>
+            <button
+              type="button"
+              disabled={!canUndo}
+              onClick={undoLast}
+              className="stamp-press stamp-press-icon flex h-10 w-10 items-center justify-center border border-hairline bg-plate text-ink hover:bg-ink hover:text-ink-inv disabled:opacity-30 disabled:hover:bg-plate disabled:hover:text-ink cursor-pointer"
+              title="Undo"
+              aria-label="Undo last action"
+            >
+              <Undo2 className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+          </div>
         </div>
       </header>
 

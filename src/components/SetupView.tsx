@@ -1,11 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Download, Link2, Minus, Plus } from 'lucide-react';
+import { ArrowRight, Download, Link2, Minus, Moon, Plus, Sun } from 'lucide-react';
 import { parsePlayerList, tryImportReclubUrl } from '../utils/parser';
 import { useSessionStore } from '../store/useSessionStore';
+import type { Theme } from '../utils/theme';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
+interface SetupViewProps {
+  theme: Theme;
+  onToggleTheme: () => void;
 }
 
 const DEMO_PLAYERS = [
@@ -23,7 +29,7 @@ const DEMO_PLAYERS = [
   '12. Lara',
 ].join('\n');
 
-export function SetupView() {
+export function SetupView({ theme, onToggleTheme }: SetupViewProps) {
   const startSession = useSessionStore((s) => s.startSession);
   const [rawText, setRawText] = useState('');
   const [courtCount, setCourtCount] = useState(2);
@@ -82,10 +88,10 @@ export function SetupView() {
     <div className="view-enter safe-top safe-bottom mx-auto flex min-h-[100dvh] w-full max-w-lg flex-col justify-between px-4 pb-8 pt-8 sm:justify-center sm:gap-8">
       <div>
         {/* Editorial Brand Masthead */}
-        <header className="relative mb-8 border-b border-[#C9C7C4] pb-6">
+        <header className="relative mb-8 border-b border-hairline pb-6">
           <div className="dot-matrix pointer-events-none absolute bottom-5 right-0 h-12 w-24 opacity-60" aria-hidden="true" />
           <div className="relative flex items-center justify-between gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#16181A] bg-[#FCFCFB] font-mono text-xs font-semibold tracking-tight text-[#16181A]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink bg-plate font-mono text-xs font-semibold tracking-tight text-ink">
               PQ
             </div>
             <div className="flex items-center gap-2">
@@ -93,7 +99,7 @@ export function SetupView() {
                 <button
                   type="button"
                   onClick={handleInstall}
-                  className="stamp-press inline-flex h-9 items-center gap-1.5 border border-[#C9C7C4] bg-[#FCFCFB] px-3 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#16181A] hover:border-[#16181A] cursor-pointer"
+                  className="stamp-press inline-flex h-9 items-center gap-1.5 border border-hairline bg-plate px-3 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink hover:border-ink cursor-pointer"
                 >
                   <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
                   Install
@@ -101,8 +107,21 @@ export function SetupView() {
               )}
               <button
                 type="button"
+                onClick={onToggleTheme}
+                className="stamp-press stamp-press-icon flex h-9 w-9 items-center justify-center border border-hairline bg-plate text-ink hover:border-ink cursor-pointer"
+                title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              >
+                {theme === 'dark' ? (
+                  <Sun className="h-3.5 w-3.5" strokeWidth={1.75} />
+                ) : (
+                  <Moon className="h-3.5 w-3.5" strokeWidth={1.75} />
+                )}
+              </button>
+              <button
+                type="button"
                 onClick={() => setRawText(DEMO_PLAYERS)}
-                className="stamp-press inline-flex h-9 items-center gap-1.5 border border-[#16181A] bg-[#FCFCFB] px-3 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#16181A] hover:bg-[#16181A] hover:text-[#FCFCFB] cursor-pointer"
+                className="stamp-press inline-flex h-9 items-center gap-1.5 border border-ink bg-plate px-3 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink hover:bg-ink hover:text-ink-inv cursor-pointer"
               >
                 Demo 12
               </button>
@@ -110,19 +129,19 @@ export function SetupView() {
           </div>
 
           <div className="relative mt-5">
-            <h1 className="text-[40px] font-normal leading-[1.02] tracking-[-0.03em] text-[#16181A]">
+            <h1 className="text-[40px] font-normal leading-[1.02] tracking-[-0.03em] text-ink">
               MinimalistPQ
             </h1>
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#4F5256]">
+            <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
               Open-Play Queue
             </p>
           </div>
         </header>
 
         {/* Player Sheet Plate */}
-        <div className="reg-plate border border-[#C9C7C4] bg-[#FCFCFB]">
-          <div className="flex items-center justify-between border-b border-[#DFDDDA] px-4 py-3">
-            <label htmlFor="player-input" className="font-mono-label text-[#16181A]">
+        <div className="reg-plate border border-hairline bg-plate">
+          <div className="flex items-center justify-between border-b border-hairline-soft px-4 py-3">
+            <label htmlFor="player-input" className="font-mono-label text-ink">
               Players
             </label>
             <div className="flex items-center gap-2">
@@ -131,8 +150,8 @@ export function SetupView() {
                 onClick={() => setShowReclub((v) => !v)}
                 className={`inline-flex h-8 items-center gap-1.5 border px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors duration-100 cursor-pointer ${
                   showReclub
-                    ? 'border-[#16181A] bg-[#16181A] text-[#FCFCFB]'
-                    : 'border-[#C9C7C4] bg-[#F5F4F6] text-[#16181A] hover:border-[#16181A]'
+                    ? 'border-ink bg-ink text-ink-inv'
+                    : 'border-hairline bg-paper text-ink hover:border-ink'
                 }`}
               >
                 <Link2 className="h-3 w-3" strokeWidth={1.75} />
@@ -141,8 +160,8 @@ export function SetupView() {
               <span
                 className={`inline-flex h-8 min-w-[32px] items-center justify-center border px-2 font-mono text-[11px] font-semibold tabular-nums ${
                   canStart
-                    ? 'border-[#9DA2CF] bg-[#DCDDF3] text-[#1E2356]'
-                    : 'border-[#C9C7C4] bg-[#F5F4F6] text-[#4F5256]'
+                    ? 'border-seal-border bg-seal text-seal-ink'
+                    : 'border-hairline bg-paper text-ink-muted'
                 }`}
               >
                 {parsedNames.length}
@@ -152,7 +171,7 @@ export function SetupView() {
 
           <div className="drawer" data-open={showReclub}>
             <div className="drawer-inner">
-              <div className="border-b border-[#DFDDDA] bg-[#F5F4F6] p-3">
+              <div className="border-b border-hairline-soft bg-paper p-3">
                 <div className="flex gap-2">
                   <input
                     type="url"
@@ -160,19 +179,19 @@ export function SetupView() {
                     value={reclubUrl}
                     onChange={(e) => setReclubUrl(e.target.value)}
                     placeholder="https://reclub.co/m/..."
-                    className="min-w-0 flex-1 border border-[#C9C7C4] bg-[#FCFCFB] px-3 py-2 text-sm text-[#16181A] placeholder:text-[#66686C] focus:border-[#16181A]"
+                    className="min-w-0 flex-1 border border-hairline bg-plate px-3 py-2 text-sm text-ink placeholder:text-ink-muted/70 focus:border-ink"
                   />
                   <button
                     type="button"
                     disabled={reclubLoading || !reclubUrl.trim()}
                     onClick={handleReclubFetch}
-                    className="stamp-press shrink-0 bg-[#16181A] px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#FCFCFB] disabled:opacity-40 cursor-pointer"
+                    className="stamp-press shrink-0 bg-ink px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-inv disabled:opacity-40 cursor-pointer"
                   >
                     {reclubLoading ? '...' : 'Fetch'}
                   </button>
                 </div>
                 {reclubError && (
-                  <p className="mt-2 font-mono text-[11px] text-[#8A3610]">{reclubError}</p>
+                  <p className="mt-2 font-mono text-[11px] text-warn-ink">{reclubError}</p>
                 )}
               </div>
             </div>
@@ -185,22 +204,22 @@ export function SetupView() {
               onChange={(e) => setRawText(e.target.value)}
               rows={7}
               placeholder={'1. Juan\n2. Maria\n3. Pedro\n4. Ana'}
-              className="w-full resize-none border border-[#DFDDDA] bg-[#F8F7F8] px-3 py-2.5 text-[15px] font-normal leading-relaxed text-[#16181A] placeholder:text-[#66686C] focus:border-[#16181A] focus:bg-[#FCFCFB]"
+              className="w-full resize-none border border-hairline-soft bg-surface-input px-3 py-2.5 text-[15px] font-normal leading-relaxed text-ink placeholder:text-ink-muted/70 focus:border-ink focus:bg-plate"
             />
 
             {/* Parsed Name Strip */}
             {parsedNames.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-1 border-t border-[#DFDDDA] pt-3">
+              <div className="mt-3 flex flex-wrap gap-1 border-t border-hairline-soft pt-3">
                 {parsedNames.slice(0, 16).map((name) => (
                   <span
                     key={name}
-                    className="border border-[#DFDDDA] bg-[#F5F4F6] px-2 py-0.5 text-xs font-medium text-[#16181A]"
+                    className="border border-hairline-soft bg-paper px-2 py-0.5 text-xs font-medium text-ink"
                   >
                     {name}
                   </span>
                 ))}
                 {parsedNames.length > 16 && (
-                  <span className="border border-[#DFDDDA] bg-[#F5F4F6] px-2 py-0.5 font-mono text-[11px] text-[#4F5256]">
+                  <span className="border border-hairline-soft bg-paper px-2 py-0.5 font-mono text-[11px] text-ink-muted">
                     +{parsedNames.length - 16}
                   </span>
                 )}
@@ -209,24 +228,24 @@ export function SetupView() {
           </div>
 
           {/* Courts Row */}
-          <div className="flex items-center justify-between border-t border-[#C9C7C4] bg-[#F8F7F8] px-4 py-3">
-            <span className="font-mono-label text-[#16181A]">Courts</span>
-            <div className="flex items-stretch divide-x divide-[#C9C7C4] border border-[#C9C7C4] bg-[#FCFCFB]">
+          <div className="flex items-center justify-between border-t border-hairline bg-surface-sub px-4 py-3">
+            <span className="font-mono-label text-ink">Courts</span>
+            <div className="flex items-stretch divide-x divide-hairline border border-hairline bg-plate">
               <button
                 type="button"
                 onClick={() => setCourtCount((c) => Math.max(1, c - 1))}
-                className="flex h-10 w-10 items-center justify-center text-[#16181A] transition-colors duration-100 hover:bg-[#16181A] hover:text-[#FCFCFB] cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center text-ink transition-colors duration-100 hover:bg-ink hover:text-ink-inv cursor-pointer"
                 aria-label="Decrease courts"
               >
                 <Minus className="h-4 w-4" strokeWidth={1.75} />
               </button>
-              <span className="flex h-10 w-12 items-center justify-center font-mono text-base font-semibold tabular-nums text-[#16181A]">
+              <span className="flex h-10 w-12 items-center justify-center font-mono text-base font-semibold tabular-nums text-ink">
                 {courtCount}
               </span>
               <button
                 type="button"
                 onClick={() => setCourtCount((c) => Math.min(12, c + 1))}
-                className="flex h-10 w-10 items-center justify-center text-[#16181A] transition-colors duration-100 hover:bg-[#16181A] hover:text-[#FCFCFB] cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center text-ink transition-colors duration-100 hover:bg-ink hover:text-ink-inv cursor-pointer"
                 aria-label="Increase courts"
               >
                 <Plus className="h-4 w-4" strokeWidth={1.75} />
@@ -243,8 +262,8 @@ export function SetupView() {
         onClick={handleStart}
         className={`stamp-press mt-6 flex h-14 w-full items-center justify-between px-5 font-mono text-xs font-medium uppercase tracking-[0.14em] sm:mt-0 ${
           canStart
-            ? 'bg-[#16181A] text-[#FCFCFB] hover:bg-[#2A2D31] cursor-pointer'
-            : 'border border-[#C9C7C4] bg-[#E8E7E9] text-[#4F5256] cursor-not-allowed'
+            ? 'bg-ink text-ink-inv hover:opacity-90 cursor-pointer'
+            : 'border border-hairline bg-surface-disabled text-ink-muted cursor-not-allowed'
         }`}
       >
         <span>{canStart ? `Start Session (${parsedNames.length})` : 'Need 4+ Players'}</span>

@@ -61,35 +61,35 @@ export function RosterView() {
   return (
     <div className="space-y-6 pb-24">
       {/* Add Player Plate */}
-      <div className="border border-[#C9C7C4] bg-[#FCFCFB]">
-        <form onSubmit={handleAdd} className="flex border-b border-[#DFDDDA]">
+      <div className="border border-hairline bg-plate">
+        <form onSubmit={handleAdd} className="flex border-b border-hairline-soft">
           <input
             type="text"
             aria-label="Add player name"
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             placeholder="Add player..."
-            className="min-w-0 flex-1 bg-transparent px-3.5 py-3 text-sm font-medium text-[#16181A] placeholder:text-[#66686C] focus:bg-[#FFFFFF]"
+            className="min-w-0 flex-1 bg-transparent px-3.5 py-3 text-sm font-medium text-ink placeholder:text-ink-muted/70 focus:bg-surface-input"
           />
           <button
             type="submit"
             disabled={!newName.trim()}
-            className="inline-flex h-11 shrink-0 items-center gap-1 border-l border-[#C9C7C4] bg-[#16181A] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#FCFCFB] disabled:opacity-35 cursor-pointer"
+            className="stamp-press inline-flex h-11 shrink-0 items-center gap-1 border-l border-hairline bg-ink px-4 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-inv disabled:opacity-35 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" strokeWidth={2} />
             Add
           </button>
         </form>
 
-        <div className="flex items-center justify-between bg-[#F8F7F8] px-3 py-2">
-          <div className="flex items-stretch divide-x divide-[#C9C7C4] border border-[#C9C7C4] bg-[#FCFCFB]">
+        <div className="flex items-center justify-between bg-surface-sub px-3 py-2">
+          <div className="flex items-stretch divide-x divide-hairline border border-hairline bg-plate">
             <button
               type="button"
               onClick={() => setJoinMode('zero')}
               className={`min-h-[30px] px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] cursor-pointer ${
                 joinMode === 'zero'
-                  ? 'bg-[#16181A] text-[#FCFCFB]'
-                  : 'text-[#4F5256] hover:text-[#16181A]'
+                  ? 'bg-ink text-ink-inv'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
               0G
@@ -99,8 +99,8 @@ export function RosterView() {
               onClick={() => setJoinMode('median')}
               className={`min-h-[30px] px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] cursor-pointer ${
                 joinMode === 'median'
-                  ? 'bg-[#16181A] text-[#FCFCFB]'
-                  : 'text-[#4F5256] hover:text-[#16181A]'
+                  ? 'bg-ink text-ink-inv'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
               Median ({medianGames}G)
@@ -112,8 +112,8 @@ export function RosterView() {
             onClick={() => setShowBulk((v) => !v)}
             className={`inline-flex min-h-[30px] items-center gap-1 border px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] cursor-pointer ${
               showBulk
-                ? 'border-[#16181A] bg-[#16181A] text-[#FCFCFB]'
-                : 'border-[#C9C7C4] bg-[#FCFCFB] text-[#16181A] hover:border-[#16181A]'
+                ? 'border-ink bg-ink text-ink-inv'
+                : 'border-hairline bg-plate text-ink hover:border-ink'
             }`}
           >
             <UserPlus className="h-3 w-3" strokeWidth={1.75} />
@@ -123,20 +123,20 @@ export function RosterView() {
 
         <div className="drawer" data-open={showBulk}>
           <div className="drawer-inner">
-            <div className="space-y-2 border-t border-[#DFDDDA] p-3">
+            <div className="space-y-2 border-t border-hairline-soft p-3">
               <textarea
                 aria-label="Paste player names"
                 value={bulkText}
                 onChange={(e) => setBulkText(e.target.value)}
                 rows={4}
                 placeholder="Paste names (one per line)..."
-                className="w-full resize-none border border-[#C9C7C4] bg-[#F8F7F8] px-3 py-2 text-sm text-[#16181A] placeholder:text-[#66686C] focus:border-[#16181A] focus:bg-[#FCFCFB]"
+                className="w-full resize-none border border-hairline bg-surface-input px-3 py-2 text-sm text-ink placeholder:text-ink-muted/70 focus:border-ink focus:bg-plate"
               />
               <button
                 type="button"
                 disabled={!bulkText.trim()}
                 onClick={handleBulkAdd}
-                className="stamp-press h-10 w-full bg-[#1E2356] font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#FCFCFB] disabled:opacity-35 cursor-pointer"
+                className="stamp-press h-10 w-full bg-team-b-btn font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-team-b-btn-ink disabled:opacity-35 cursor-pointer"
               >
                 Import Names
               </button>
@@ -147,14 +147,14 @@ export function RosterView() {
 
       {/* Pairing banner */}
       {pairingId && (
-        <div className="flex items-center justify-between border border-[#9DA2CF] bg-[#DCDDF3] px-3.5 py-2.5 font-mono text-[11px] font-medium text-[#1E2356]">
+        <div className="flex items-center justify-between border border-seal-border bg-seal px-3.5 py-2.5 font-mono text-[11px] font-medium text-seal-ink">
           <span>
             Tap partner for <strong className="underline">{playersById.get(pairingId)?.name}</strong>
           </span>
           <button
             type="button"
             onClick={() => setPairingId(null)}
-            className="border border-[#1E2356] bg-[#FCFCFB] px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#1E2356] cursor-pointer"
+            className="border border-seal-border bg-plate px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-seal-ink cursor-pointer"
           >
             Cancel
           </button>
@@ -163,16 +163,16 @@ export function RosterView() {
 
       {/* Player List */}
       <section>
-        <div className="mb-3 flex items-center justify-between border-b border-[#16181A] pb-2">
-          <h2 className="font-mono-label text-[#16181A]">
+        <div className="mb-3 flex items-center justify-between border-b border-ink pb-2">
+          <h2 className="font-mono-label text-ink">
             Roster · {session.players.length}
           </h2>
-          <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#4F5256]">
+          <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">
             {session.players.filter((p) => p.status === 'active').length} active
           </span>
         </div>
 
-        <div className="divide-y divide-[#DFDDDA] border border-[#C9C7C4] bg-[#FCFCFB]">
+        <div className="divide-y divide-hairline-soft border border-hairline bg-plate">
           {session.players.map((p) => {
             const partner = p.partnerId ? playersById.get(p.partnerId) : null;
             const isPairingSource = pairingId === p.id;
@@ -181,20 +181,20 @@ export function RosterView() {
               <div
                 key={p.id}
                 className={`flex items-center justify-between gap-2 px-3 py-2.5 ${
-                  isPairingSource ? 'bg-[#DCDDF3]/55' : p.status === 'left' ? 'opacity-50' : ''
+                  isPairingSource ? 'bg-seal/55' : p.status === 'left' ? 'opacity-50' : ''
                 }`}
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="truncate text-sm font-medium text-[#16181A]">
+                    <span className="truncate text-sm font-medium text-ink">
                       {p.name}
                     </span>
-                    <span className="font-mono text-[11px] font-medium tabular-nums text-[#4F5256]">
+                    <span className="font-mono text-[11px] font-medium tabular-nums text-ink-muted">
                       {p.gamesPlayed}G
                     </span>
                   </div>
                   {partner && (
-                    <div className="mt-0.5 flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#1E2356]">
+                    <div className="mt-0.5 flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-seal-ink">
                       <Link2 className="h-3 w-3" strokeWidth={1.75} />
                       {partner.name}
                     </div>
@@ -208,8 +208,8 @@ export function RosterView() {
                       onClick={() => setPlayerTier(p.id, p.tier === 'A' ? 'B' : 'A')}
                       className={`flex h-8 w-8 items-center justify-center border font-mono text-[11px] font-semibold cursor-pointer ${
                         p.tier === 'A'
-                          ? 'border-[#16181A] bg-[#16181A] text-[#FCFCFB]'
-                          : 'border-[#C9C7C4] bg-[#F5F4F6] text-[#16181A]'
+                          ? 'border-ink bg-ink text-ink-inv'
+                          : 'border-hairline bg-paper text-ink'
                       }`}
                     >
                       {p.tier ?? 'B'}
@@ -220,7 +220,7 @@ export function RosterView() {
                     <button
                       type="button"
                       onClick={() => unpairPlayer(p.id)}
-                      className="flex h-8 w-8 items-center justify-center border border-[#9DA2CF] bg-[#DCDDF3] text-[#1E2356] hover:border-[#8C1D1D] hover:bg-[#FCECEC] hover:text-[#8C1D1D] cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center border border-seal-border bg-seal text-seal-ink hover:border-crit-border hover:bg-crit-bg hover:text-crit-ink cursor-pointer"
                       title="Unpair"
                       aria-label={`Unpair ${p.name}`}
                     >
@@ -232,10 +232,10 @@ export function RosterView() {
                       onClick={() => handlePairTap(p.id)}
                       className={`flex h-8 w-8 items-center justify-center border transition-colors duration-100 cursor-pointer ${
                         isPairingSource
-                          ? 'border-[#1E2356] bg-[#1E2356] text-[#FCFCFB]'
+                          ? 'border-team-b-btn bg-team-b-btn text-team-b-btn-ink'
                           : pairingId
-                            ? 'border-[#9DA2CF] bg-[#DCDDF3] text-[#1E2356]'
-                            : 'border-[#DFDDDA] bg-[#F5F4F6] text-[#4F5256] hover:border-[#16181A] hover:text-[#16181A]'
+                            ? 'border-seal-border bg-seal text-seal-ink'
+                            : 'border-hairline-soft bg-paper text-ink-muted hover:border-ink hover:text-ink'
                       }`}
                       title="Pair"
                       aria-label={`Pair ${p.name}`}
@@ -245,7 +245,7 @@ export function RosterView() {
                   )}
 
                   {/* Status Segmented Control */}
-                  <div className="flex items-stretch divide-x divide-[#C9C7C4] border border-[#C9C7C4] bg-[#F5F4F6]">
+                  <div className="flex items-stretch divide-x divide-hairline border border-hairline bg-paper">
                     {(
                       [
                         { id: 'active', label: 'In' },
@@ -260,11 +260,11 @@ export function RosterView() {
                         className={`min-h-[32px] min-w-[36px] px-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] transition-colors duration-100 cursor-pointer ${
                           p.status === st.id
                             ? st.id === 'active'
-                              ? 'bg-[#16181A] text-[#FCFCFB]'
+                              ? 'bg-ink text-ink-inv'
                               : st.id === 'rest'
-                                ? 'bg-[#FDF1E6] text-[#8A3610]'
-                                : 'bg-[#4F5256] text-[#FCFCFB]'
-                            : 'text-[#4F5256] hover:text-[#16181A]'
+                                ? 'bg-warn-bg text-warn-ink'
+                                : 'bg-ink-muted text-ink-inv'
+                            : 'text-ink-muted hover:text-ink'
                         }`}
                       >
                         {st.label}
@@ -279,7 +279,7 @@ export function RosterView() {
       </section>
 
       {/* Settings Toggles */}
-      <section className="divide-y divide-[#DFDDDA] border border-[#C9C7C4] bg-[#FCFCFB]">
+      <section className="divide-y divide-hairline-soft border border-hairline bg-plate">
         <SettingRow
           label="Auto-fill court"
           active={session.settings.autoFillFromOnDeck}
@@ -293,15 +293,15 @@ export function RosterView() {
           onToggle={() => updateSettings({ useSkillTiers: !session.settings.useSkillTiers })}
         />
         <div className="flex items-center justify-between px-4 py-3">
-          <span className="text-sm font-medium text-[#16181A]">On partner rest</span>
-          <div className="flex items-stretch divide-x divide-[#C9C7C4] border border-[#C9C7C4] bg-[#F5F4F6]">
+          <span className="text-sm font-medium text-ink">On partner rest</span>
+          <div className="flex items-stretch divide-x divide-hairline border border-hairline bg-paper">
             <button
               type="button"
               onClick={() => updateSettings({ pairHoldPolicy: 'hold' })}
               className={`px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] cursor-pointer ${
                 session.settings.pairHoldPolicy === 'hold'
-                  ? 'bg-[#16181A] text-[#FCFCFB]'
-                  : 'text-[#4F5256]'
+                  ? 'bg-ink text-ink-inv'
+                  : 'text-ink-muted'
               }`}
             >
               Hold
@@ -311,8 +311,8 @@ export function RosterView() {
               onClick={() => updateSettings({ pairHoldPolicy: 'break' })}
               className={`px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] cursor-pointer ${
                 session.settings.pairHoldPolicy === 'break'
-                  ? 'bg-[#16181A] text-[#FCFCFB]'
-                  : 'text-[#4F5256]'
+                  ? 'bg-ink text-ink-inv'
+                  : 'text-ink-muted'
               }`}
             >
               Break
@@ -328,14 +328,14 @@ export function RosterView() {
             <button
               type="button"
               onClick={() => setConfirmReset(false)}
-              className="h-11 border border-[#C9C7C4] bg-[#FCFCFB] font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#16181A] cursor-pointer"
+              className="h-11 border border-hairline bg-plate font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={resetSession}
-              className="h-11 bg-[#8C1D1D] font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#FCFCFB] cursor-pointer"
+              className="h-11 bg-crit-ink font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-inv cursor-pointer"
             >
               End &amp; Reset
             </button>
@@ -344,7 +344,7 @@ export function RosterView() {
           <button
             type="button"
             onClick={() => setConfirmReset(true)}
-            className="flex h-11 w-full items-center justify-center gap-1.5 border border-[#C9C7C4] bg-[#FCFCFB] font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#8C1D1D] transition-colors duration-100 hover:border-[#8C1D1D] hover:bg-[#FCECEC] cursor-pointer"
+            className="flex h-11 w-full items-center justify-center gap-1.5 border border-hairline bg-plate font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-crit-ink transition-colors duration-100 hover:border-crit-border hover:bg-crit-bg cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
             New Session
@@ -370,12 +370,12 @@ function SettingRow({
       onClick={onToggle}
       className="flex w-full items-center justify-between px-4 py-3 text-left cursor-pointer"
     >
-      <span className="text-sm font-medium text-[#16181A]">{label}</span>
+      <span className="text-sm font-medium text-ink">{label}</span>
       <span
         className={`inline-flex h-7 min-w-[48px] items-center justify-center border font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors duration-100 ${
           active
-            ? 'border-[#16181A] bg-[#16181A] text-[#FCFCFB]'
-            : 'border-[#C9C7C4] bg-[#F5F4F6] text-[#4F5256]'
+            ? 'border-ink bg-ink text-ink-inv'
+            : 'border-hairline bg-paper text-ink-muted'
         }`}
       >
         {active ? 'On' : 'Off'}

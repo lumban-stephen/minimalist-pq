@@ -120,14 +120,14 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
           ))}
         </div>
 
-        <div className="flex flex-col items-center justify-center border-x border-[#DFDDDA] px-1.5">
-          <span className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#4F5256]">
+        <div className="flex flex-col items-center justify-center border-x border-hairline-soft px-1.5">
+          <span className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink-muted">
             vs
           </span>
         </div>
 
         {/* Team B */}
-        <div className={`flex flex-col gap-1.5 bg-[#F4F5FA]/70 ${compact ? 'p-2' : 'p-2.5'}`}>
+        <div className={`flex flex-col gap-1.5 bg-seal-soft/50 ${compact ? 'p-2' : 'p-2.5'}`}>
           {teamB.map((p) => (
             <PlayerChip
               key={p.id}
@@ -150,14 +150,14 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
     <div className="space-y-8 pb-28">
       {/* ACTIVE COURTS */}
       <section>
-        <div className="mb-3 flex items-center justify-between border-b border-[#16181A] pb-2">
-          <h2 className="font-mono-label text-[#16181A]">
+        <div className="mb-3 flex items-center justify-between border-b border-ink pb-2">
+          <h2 className="font-mono-label text-ink">
             Courts · {session.courts.length}
           </h2>
           <button
             type="button"
             onClick={addCourt}
-            className="inline-flex h-8 items-center gap-1 bg-[#16181A] px-3 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#FCFCFB] transition-colors duration-100 hover:bg-[#2A2D31] cursor-pointer"
+            className="stamp-press inline-flex h-8 items-center gap-1 bg-ink px-3 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-inv hover:opacity-90 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" strokeWidth={2} />
             Court
@@ -172,23 +172,23 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
             const elapsedMins = Math.floor(elapsedMs / 60000);
             const timerTone =
               elapsedMins >= 20
-                ? 'border-[#C66868] bg-[#FCECEC] text-[#8C1D1D]'
+                ? 'border-crit-border bg-crit-bg text-crit-ink'
                 : elapsedMins >= 15
-                  ? 'border-[#C97A46] bg-[#FDF1E6] text-[#8A3610]'
-                  : 'border-[#DFDDDA] bg-[#F5F4F6] text-[#16181A]';
+                  ? 'border-warn-border bg-warn-bg text-warn-ink'
+                  : 'border-hairline-soft bg-paper text-ink';
 
             if (!match) {
               return (
                 <div
                   key={court.id}
                   style={staggerStyle}
-                  className="plate-enter flex items-center justify-between border border-dashed border-[#9D9A96] bg-[#FCFCFB]/60 px-4 py-4"
+                  className="plate-enter flex items-center justify-between border border-dashed border-hairline-dashed bg-plate/60 px-4 py-4"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#16181A]">
+                    <span className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
                       {court.label}
                     </span>
-                    <span className="border border-[#DFDDDA] bg-[#F5F4F6] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#4F5256]">
+                    <span className="border border-hairline-soft bg-paper px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink-muted">
                       Open
                     </span>
                   </div>
@@ -196,7 +196,7 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                     <button
                       type="button"
                       onClick={() => fillEmptyCourt(court.id)}
-                      className="inline-flex h-9 items-center gap-1.5 bg-[#1E2356] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#FCFCFB] transition-colors duration-100 hover:bg-[#16181A] cursor-pointer"
+                      className="stamp-press inline-flex h-9 items-center gap-1.5 bg-team-b-btn px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-team-b-btn-ink hover:opacity-90 cursor-pointer"
                     >
                       <Play className="h-3 w-3 fill-current" />
                       Fill
@@ -205,7 +205,7 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                       <button
                         type="button"
                         onClick={() => removeCourt(court.id)}
-                        className="flex h-9 w-9 items-center justify-center border border-[#C9C7C4] bg-[#FCFCFB] text-[#4F5256] transition-colors duration-100 hover:border-[#8C1D1D] hover:text-[#8C1D1D] cursor-pointer"
+                        className="flex h-9 w-9 items-center justify-center border border-hairline bg-plate text-ink-muted transition-colors duration-100 hover:border-crit-border hover:text-crit-ink cursor-pointer"
                         aria-label={`Remove ${court.label}`}
                       >
                         <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -223,12 +223,12 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
               <article
                 key={court.id}
                 style={staggerStyle}
-                className="plate-enter reg-plate border border-[#C9C7C4] bg-[#FCFCFB]"
+                className="plate-enter reg-plate border border-hairline bg-plate"
               >
                 {/* Court Header */}
-                <div className="flex items-center justify-between border-b border-[#DFDDDA] bg-[#F8F7F8] px-3 py-2">
+                <div className="flex items-center justify-between border-b border-hairline-soft bg-surface-sub px-3 py-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#16181A]">
+                    <span className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
                       {court.label}
                     </span>
                     <span
@@ -245,8 +245,8 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                       onClick={() => setOpenScoreCourt(scoreOpen ? null : court.id)}
                       className={`inline-flex h-8 items-center gap-1 border px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors duration-100 cursor-pointer ${
                         scoreOpen
-                          ? 'border-[#16181A] bg-[#16181A] text-[#FCFCFB]'
-                          : 'border-[#C9C7C4] bg-[#FCFCFB] text-[#16181A] hover:border-[#16181A]'
+                          ? 'border-ink bg-ink text-ink-inv'
+                          : 'border-hairline bg-plate text-ink hover:border-ink'
                       }`}
                       title="Score"
                     >
@@ -257,7 +257,7 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                       <button
                         type="button"
                         onClick={() => removeCourt(court.id)}
-                        className="flex h-8 w-8 items-center justify-center border border-transparent text-[#4F5256] transition-colors duration-100 hover:border-[#C66868] hover:text-[#8C1D1D] cursor-pointer"
+                        className="flex h-8 w-8 items-center justify-center border border-transparent text-ink-muted transition-colors duration-100 hover:border-crit-border hover:text-crit-ink cursor-pointer"
                         aria-label={`Remove ${court.label}`}
                       >
                         <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -272,8 +272,8 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                 {/* Optional Score Row */}
                 <div className="drawer" data-open={scoreOpen}>
                   <div className="drawer-inner">
-                    <div className="flex items-center justify-center gap-3 border-t border-[#DFDDDA] bg-[#F5F4F6] px-3 py-2.5">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#4F5256]">
+                    <div className="flex items-center justify-center gap-3 border-t border-hairline-soft bg-paper px-3 py-2.5">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
                         A
                       </span>
                       <input
@@ -289,9 +289,9 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                             [court.id]: { ...currentScore, a: e.target.value },
                           }))
                         }
-                        className="h-10 w-16 border border-[#C9C7C4] bg-[#FCFCFB] text-center font-mono text-base font-semibold tabular-nums text-[#16181A] focus:border-[#16181A]"
+                        className="h-10 w-16 border border-hairline bg-plate text-center font-mono text-base font-semibold tabular-nums text-ink focus:border-ink"
                       />
-                      <span className="font-mono text-xs text-[#4F5256]">–</span>
+                      <span className="font-mono text-xs text-ink-muted">–</span>
                       <input
                         type="number"
                         inputMode="numeric"
@@ -305,9 +305,9 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                             [court.id]: { ...currentScore, b: e.target.value },
                           }))
                         }
-                        className="h-10 w-16 border border-[#9DA2CF] bg-[#FCFCFB] text-center font-mono text-base font-semibold tabular-nums text-[#1E2356] focus:border-[#1E2356]"
+                        className="h-10 w-16 border border-seal-border bg-plate text-center font-mono text-base font-semibold tabular-nums text-seal-ink focus:border-seal-border"
                       />
-                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#1E2356]">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-seal-ink">
                         B
                       </span>
                     </div>
@@ -315,18 +315,18 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                 </div>
 
                 {/* Win Action Strip */}
-                <div className="grid grid-cols-2 divide-x divide-[#FCFCFB] border-t border-[#C9C7C4]">
+                <div className="grid grid-cols-2 divide-x divide-plate border-t border-hairline">
                   <button
                     type="button"
                     onClick={() => handleFinish(court, 'A')}
-                    className="stamp-press flex h-11 items-center justify-center bg-[#16181A] font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#FCFCFB] hover:bg-[#2A2D31] cursor-pointer"
+                    className="stamp-press flex h-11 items-center justify-center bg-ink font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-inv hover:opacity-90 cursor-pointer"
                   >
                     A Won
                   </button>
                   <button
                     type="button"
                     onClick={() => handleFinish(court, 'B')}
-                    className="stamp-press flex h-11 items-center justify-center bg-[#1E2356] font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#FCFCFB] hover:bg-[#2D3476] cursor-pointer"
+                    className="stamp-press flex h-11 items-center justify-center bg-team-b-btn font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-team-b-btn-ink hover:opacity-90 cursor-pointer"
                   >
                     B Won
                   </button>
@@ -339,15 +339,15 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
 
       {/* ON DECK */}
       <section>
-        <div className="mb-3 flex items-center justify-between border-b border-[#16181A] pb-2">
-          <h2 className="font-mono-label text-[#16181A]">
+        <div className="mb-3 flex items-center justify-between border-b border-ink pb-2">
+          <h2 className="font-mono-label text-ink">
             On Deck · {onDeckMatches.length}
           </h2>
           {onDeckMatches.length > 0 && (
             <button
               type="button"
               onClick={() => refreshOnDeck()}
-              className="inline-flex h-8 items-center gap-1 border border-[#C9C7C4] bg-[#FCFCFB] px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#16181A] transition-colors duration-100 hover:border-[#16181A] cursor-pointer"
+              className="stamp-press inline-flex h-8 items-center gap-1 border border-hairline bg-plate px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink hover:border-ink cursor-pointer"
             >
               <RefreshCw className="h-3 w-3" strokeWidth={1.75} />
               Shuffle
@@ -356,7 +356,7 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
         </div>
 
         {onDeckMatches.length === 0 ? (
-          <div className="border border-dashed border-[#C9C7C4] bg-[#FCFCFB]/60 px-4 py-5 text-center font-mono text-[11px] uppercase tracking-[0.1em] text-[#4F5256]">
+          <div className="border border-dashed border-hairline bg-plate/60 px-4 py-5 text-center font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
             Need 4 waiting players
           </div>
         ) : (
@@ -364,23 +364,23 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
             {onDeckMatches.map((match, idx) => (
               <div
                 key={match.id}
-                className={`border bg-[#FCFCFB] transition-colors duration-100 ${
-                  match.locked ? 'border-[#C97A46]' : 'border-[#C9C7C4]'
+                className={`border bg-plate transition-colors duration-100 ${
+                  match.locked ? 'border-warn-border' : 'border-hairline'
                 }`}
               >
                 <div
                   className={`flex items-center justify-between border-b px-3 py-2 ${
                     match.locked
-                      ? 'border-[#C97A46]/40 bg-[#FDF1E6]'
-                      : 'border-[#DFDDDA] bg-[#F8F7F8]'
+                      ? 'border-warn-border/40 bg-warn-bg'
+                      : 'border-hairline-soft bg-surface-sub'
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#16181A]">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-ink">
                       Next {idx + 1}
                     </span>
                     {match.locked && (
-                      <span className="border border-[#C97A46] bg-[#FCFCFB] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#8A3610]">
+                      <span className="border border-warn-border bg-plate px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-warn-ink">
                         Locked
                       </span>
                     )}
@@ -392,8 +392,8 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                       onClick={() => toggleOnDeckLock(match.id)}
                       className={`flex h-8 w-8 items-center justify-center border transition-colors duration-100 cursor-pointer ${
                         match.locked
-                          ? 'border-[#C97A46] bg-[#FCFCFB] text-[#8A3610]'
-                          : 'border-[#C9C7C4] bg-[#FCFCFB] text-[#4F5256] hover:border-[#16181A] hover:text-[#16181A]'
+                          ? 'border-warn-border bg-plate text-warn-ink'
+                          : 'border-hairline bg-plate text-ink-muted hover:border-ink hover:text-ink'
                       }`}
                       title={match.locked ? 'Unlock' : 'Lock staging'}
                       aria-label={match.locked ? 'Unlock staging' : 'Lock staging'}
@@ -408,7 +408,7 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                       <button
                         type="button"
                         onClick={() => refreshOnDeck(match.id)}
-                        className="flex h-8 w-8 items-center justify-center border border-[#C9C7C4] bg-[#FCFCFB] text-[#4F5256] transition-colors duration-100 hover:border-[#16181A] hover:text-[#16181A] cursor-pointer"
+                        className="flex h-8 w-8 items-center justify-center border border-hairline bg-plate text-ink-muted transition-colors duration-100 hover:border-ink hover:text-ink cursor-pointer"
                         title="Shuffle match"
                         aria-label="Shuffle match"
                       >
@@ -419,7 +419,7 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                       type="button"
                       disabled={!hasOpenCourt}
                       onClick={() => assignOnDeckToCourt(match.id)}
-                      className="inline-flex h-8 items-center gap-1 bg-[#1E2356] px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#FCFCFB] transition-colors duration-100 hover:bg-[#16181A] disabled:opacity-30 cursor-pointer"
+                      className="stamp-press inline-flex h-8 items-center gap-1 bg-team-b-btn px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-team-b-btn-ink hover:opacity-90 disabled:opacity-30 cursor-pointer"
                     >
                       Assign
                       <ArrowUpRight className="h-3 w-3" strokeWidth={2} />
@@ -436,18 +436,18 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
 
       {/* WAITING QUEUE */}
       <section>
-        <div className="mb-3 flex items-center justify-between border-b border-[#16181A] pb-2">
-          <h2 className="font-mono-label text-[#16181A]">
+        <div className="mb-3 flex items-center justify-between border-b border-ink pb-2">
+          <h2 className="font-mono-label text-ink">
             Waiting · {queueSlots.reduce((n, s) => n + s.playerIds.length, 0)}
           </h2>
         </div>
 
         {queueSlots.length === 0 ? (
-          <div className="border border-dashed border-[#C9C7C4] bg-[#FCFCFB]/60 px-4 py-5 text-center font-mono text-[11px] uppercase tracking-[0.1em] text-[#4F5256]">
+          <div className="border border-dashed border-hairline bg-plate/60 px-4 py-5 text-center font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
             Everyone is assigned
           </div>
         ) : (
-          <div className="divide-y divide-[#DFDDDA] border border-[#C9C7C4] bg-[#FCFCFB]">
+          <div className="divide-y divide-hairline-soft border border-hairline bg-plate">
             {queueSlots.map((slot, idx) => {
               const members = slot.playerIds
                 .map((id) => playersById.get(id))
@@ -461,22 +461,22 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                   <div
                     key={slot.id}
                     className={`p-2 transition-colors ${
-                      isHeldPair ? 'bg-[#F5F4F6] opacity-75' : 'bg-[#DCDDF3]/45'
+                      isHeldPair ? 'bg-paper opacity-75' : 'bg-seal/45'
                     }`}
                   >
                     <div className="mb-1.5 flex items-center justify-between px-0.5">
-                      <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#1E2356]">
+                      <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-seal-ink">
                         <Link2 className="h-3 w-3" strokeWidth={2} />
                         {isHeldPair ? 'Held Pair' : `Pair · ${idx + 1}`}
                       </span>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-[11px] font-medium tabular-nums text-[#4F5256]">
+                        <span className="font-mono text-[11px] font-medium tabular-nums text-ink-muted">
                           {Math.round(slot.priorityGames)}G · {waitLabel}
                         </span>
                         <button
                           type="button"
                           onClick={() => unpairPlayer(members[0].id)}
-                          className="inline-flex items-center gap-1 border border-[#9DA2CF] bg-[#FCFCFB] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#1E2356] hover:border-[#8C1D1D] hover:text-[#8C1D1D] cursor-pointer"
+                          className="inline-flex items-center gap-1 border border-seal-border bg-plate px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-seal-ink hover:border-crit-border hover:text-crit-ink cursor-pointer"
                           title="Break pair"
                         >
                           <Unlink className="h-2.5 w-2.5" strokeWidth={1.75} />
@@ -506,8 +506,8 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                             }
                             className={`flex h-9 w-9 shrink-0 items-center justify-center border transition-colors duration-100 cursor-pointer ${
                               p.status === 'rest'
-                                ? 'border-[#C97A46] bg-[#FDF1E6] text-[#8A3610]'
-                                : 'border-[#DFDDDA] bg-[#FCFCFB] text-[#4F5256] hover:border-[#16181A] hover:text-[#16181A]'
+                                ? 'border-warn-border bg-warn-bg text-warn-ink'
+                                : 'border-hairline-soft bg-plate text-ink-muted hover:border-ink hover:text-ink'
                             }`}
                             title={p.status === 'rest' ? 'Resume' : 'Rest'}
                             aria-label={p.status === 'rest' ? `Resume ${p.name}` : `Rest ${p.name}`}
@@ -532,10 +532,10 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                 <div
                   key={slot.id}
                   className={`flex items-center gap-2 px-2.5 py-2 ${
-                    anyRest ? 'bg-[#F5F4F6] opacity-70' : 'bg-[#FCFCFB]'
+                    anyRest ? 'bg-paper opacity-70' : 'bg-plate'
                   }`}
                 >
-                  <span className="w-5 shrink-0 text-center font-mono text-[11px] font-medium tabular-nums text-[#4F5256]">
+                  <span className="w-5 shrink-0 text-center font-mono text-[11px] font-medium tabular-nums text-ink-muted">
                     {anyRest ? '—' : idx + 1}
                   </span>
 
@@ -551,10 +551,10 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                   </div>
 
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="font-mono text-[11px] font-semibold tabular-nums text-[#16181A]">
+                    <span className="font-mono text-[11px] font-semibold tabular-nums text-ink">
                       {p.gamesPlayed}G
                     </span>
-                    <span className="w-8 text-right font-mono text-[11px] tabular-nums text-[#4F5256]">
+                    <span className="w-8 text-right font-mono text-[11px] tabular-nums text-ink-muted">
                       {waitLabel}
                     </span>
                     <button
@@ -564,8 +564,8 @@ export function LiveView({ selectedPlayerId, onTapPlayer }: LiveViewProps) {
                       }
                       className={`flex h-9 w-9 items-center justify-center border transition-colors duration-100 cursor-pointer ${
                         p.status === 'rest'
-                          ? 'border-[#C97A46] bg-[#FDF1E6] text-[#8A3610]'
-                          : 'border-[#DFDDDA] bg-[#F5F4F6] text-[#4F5256] hover:border-[#16181A] hover:text-[#16181A]'
+                          ? 'border-warn-border bg-warn-bg text-warn-ink'
+                          : 'border-hairline-soft bg-paper text-ink-muted hover:border-ink hover:text-ink'
                       }`}
                       title={p.status === 'rest' ? 'Resume' : 'Rest'}
                       aria-label={p.status === 'rest' ? `Resume ${p.name}` : `Rest ${p.name}`}

@@ -83,7 +83,7 @@ export function BoardView() {
     <div className="space-y-8 pb-24">
       {/* Sort + Copy Controls */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex h-10 items-stretch divide-x divide-[#C9C7C4] border border-[#C9C7C4] bg-[#FCFCFB]">
+        <div className="flex h-10 items-stretch divide-x divide-hairline border border-hairline bg-plate">
           {(
             [
               { id: 'wins', label: 'Wins' },
@@ -97,8 +97,8 @@ export function BoardView() {
               onClick={() => setSortBy(opt.id)}
               className={`inline-flex items-center px-3 font-mono text-[11px] font-medium uppercase tracking-[0.1em] transition-colors duration-100 cursor-pointer ${
                 sortBy === opt.id
-                  ? 'bg-[#16181A] text-[#FCFCFB]'
-                  : 'text-[#4F5256] hover:bg-[#ECEBED] hover:text-[#16181A]'
+                  ? 'bg-ink text-ink-inv'
+                  : 'text-ink-muted hover:bg-surface-hover hover:text-ink'
               }`}
             >
               {opt.label}
@@ -109,7 +109,7 @@ export function BoardView() {
         <button
           type="button"
           onClick={handleCopy}
-          className="stamp-press inline-flex h-10 items-center gap-1.5 bg-[#1E2356] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#FCFCFB] hover:bg-[#16181A] cursor-pointer"
+          className="stamp-press inline-flex h-10 items-center gap-1.5 bg-team-b-btn px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-team-b-btn-ink hover:opacity-90 cursor-pointer"
         >
           {copied ? <Check className="h-3.5 w-3.5" strokeWidth={2} /> : <Copy className="h-3.5 w-3.5" strokeWidth={1.75} />}
           {copied ? 'Copied' : 'Copy'}
@@ -118,9 +118,9 @@ export function BoardView() {
 
       {/* Min games threshold for Win % */}
       {sortBy === 'winPct' && (
-        <div className="flex items-center justify-between border border-[#C9C7C4] bg-[#FCFCFB] px-3.5 py-2.5">
-          <span className="font-mono-label text-[#4F5256]">Min games</span>
-          <div className="flex items-stretch divide-x divide-[#C9C7C4] border border-[#C9C7C4]">
+        <div className="flex items-center justify-between border border-hairline bg-plate px-3.5 py-2.5">
+          <span className="font-mono-label text-ink-muted">Min games</span>
+          <div className="flex items-stretch divide-x divide-hairline border border-hairline">
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}
@@ -128,8 +128,8 @@ export function BoardView() {
                 onClick={() => updateSettings({ minGamesForLeaderboard: n })}
                 className={`h-8 w-8 font-mono text-xs font-medium tabular-nums transition-colors duration-100 cursor-pointer ${
                   session.settings.minGamesForLeaderboard === n
-                    ? 'bg-[#16181A] text-[#FCFCFB]'
-                    : 'bg-[#FCFCFB] text-[#4F5256] hover:text-[#16181A]'
+                    ? 'bg-ink text-ink-inv'
+                    : 'bg-plate text-ink-muted hover:text-ink'
                 }`}
               >
                 {n}
@@ -140,19 +140,19 @@ export function BoardView() {
       )}
 
       {/* Leaderboard Plate */}
-      <section className="reg-plate overflow-hidden border border-[#C9C7C4] bg-[#FCFCFB]">
-        <div className="flex items-center justify-between border-b border-[#16181A] bg-[#16181A] px-4 py-3 text-[#FCFCFB]">
+      <section className="reg-plate overflow-hidden border border-hairline bg-plate">
+        <div className="flex items-center justify-between border-b border-ink bg-ink px-4 py-3 text-ink-inv">
           <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em]">
             Leaderboard
           </h2>
-          <span className="font-mono text-[11px] tabular-nums text-[#DCDDF3]">
+          <span className="font-mono text-[11px] tabular-nums opacity-80">
             {completedMatches.length} {completedMatches.length === 1 ? 'match' : 'matches'}
           </span>
         </div>
 
         <table className="w-full text-left">
           <thead>
-            <tr className="border-b border-[#C9C7C4] bg-[#F8F7F8] font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#4F5256]">
+            <tr className="border-b border-hairline bg-surface-sub font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted">
               <th className="py-2.5 pl-4 pr-2">#</th>
               <th className="py-2.5 pr-2">Player</th>
               <th className="py-2.5 px-2 text-center">W-L</th>
@@ -161,7 +161,7 @@ export function BoardView() {
               <th className="py-2.5 pl-2 pr-4 text-right">±</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#DFDDDA] text-sm">
+          <tbody className="divide-y divide-hairline-soft text-sm">
             {ranked.map((p, idx) => {
               const pct = Math.round(getWinPct(p));
               const unqual =
@@ -169,33 +169,33 @@ export function BoardView() {
               const diffLabel = p.pointDiff > 0 ? `+${p.pointDiff}` : `${p.pointDiff}`;
               return (
                 <tr key={p.id} className={unqual ? 'opacity-45' : ''}>
-                  <td className="py-2.5 pl-4 pr-2 font-mono text-xs font-medium tabular-nums text-[#4F5256]">
+                  <td className="py-2.5 pl-4 pr-2 font-mono text-xs font-medium tabular-nums text-ink-muted">
                     {idx + 1}
                   </td>
-                  <td className="py-2.5 pr-2 font-medium text-[#16181A]">
+                  <td className="py-2.5 pr-2 font-medium text-ink">
                     {p.name}
                     {p.status === 'left' && (
-                      <span className="ml-1.5 border border-[#C9C7C4] bg-[#F5F4F6] px-1 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-[#4F5256]">
+                      <span className="ml-1.5 border border-hairline bg-paper px-1 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-ink-muted">
                         Left
                       </span>
                     )}
                   </td>
-                  <td className="py-2.5 px-2 text-center font-mono text-xs font-semibold tabular-nums text-[#16181A]">
+                  <td className="py-2.5 px-2 text-center font-mono text-xs font-semibold tabular-nums text-ink">
                     {p.wins}-{p.losses}
                   </td>
-                  <td className="py-2.5 px-2 text-center font-mono text-xs tabular-nums text-[#4F5256]">
+                  <td className="py-2.5 px-2 text-center font-mono text-xs tabular-nums text-ink-muted">
                     {p.gamesPlayed}
                   </td>
-                  <td className="py-2.5 px-2 text-right font-mono text-xs font-medium tabular-nums text-[#16181A]">
+                  <td className="py-2.5 px-2 text-right font-mono text-xs font-medium tabular-nums text-ink">
                     {pct}%
                   </td>
                   <td
                     className={`py-2.5 pl-2 pr-4 text-right font-mono text-xs font-semibold tabular-nums ${
                       p.pointDiff > 0
-                        ? 'text-[#1E2356]'
+                        ? 'text-seal-ink'
                         : p.pointDiff < 0
-                          ? 'text-[#8C1D1D]'
-                          : 'text-[#4F5256]'
+                          ? 'text-crit-ink'
+                          : 'text-ink-muted'
                     }`}
                   >
                     {p.pointDiff === 0 ? '—' : diffLabel}
@@ -210,13 +210,13 @@ export function BoardView() {
       {/* Match History */}
       {completedMatches.length > 0 && (
         <section>
-          <div className="mb-3 border-b border-[#16181A] pb-2">
-            <h2 className="font-mono-label text-[#16181A]">
+          <div className="mb-3 border-b border-ink pb-2">
+            <h2 className="font-mono-label text-ink">
               History · {completedMatches.length}
             </h2>
           </div>
 
-          <div className="divide-y divide-[#DFDDDA] border border-[#C9C7C4] bg-[#FCFCFB]">
+          <div className="divide-y divide-hairline-soft border border-hairline bg-plate">
             {completedMatches.map((m) => {
               const nameOf = (id: string) => playersById.get(id)?.name ?? '?';
               const isEditing = editingMatchId === m.id;
@@ -227,14 +227,14 @@ export function BoardView() {
                   {isEditing ? (
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-stretch divide-x divide-[#C9C7C4] border border-[#C9C7C4]">
+                        <div className="flex items-stretch divide-x divide-hairline border border-hairline">
                           <button
                             type="button"
                             onClick={() => setEditWinner('A')}
                             className={`px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] cursor-pointer ${
                               editWinner === 'A'
-                                ? 'bg-[#16181A] text-[#FCFCFB]'
-                                : 'bg-[#FCFCFB] text-[#4F5256]'
+                                ? 'bg-ink text-ink-inv'
+                                : 'bg-plate text-ink-muted'
                             }`}
                           >
                             A Won
@@ -244,8 +244,8 @@ export function BoardView() {
                             onClick={() => setEditWinner('B')}
                             className={`px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] cursor-pointer ${
                               editWinner === 'B'
-                                ? 'bg-[#1E2356] text-[#FCFCFB]'
-                                : 'bg-[#FCFCFB] text-[#4F5256]'
+                                ? 'bg-team-b-btn text-team-b-btn-ink'
+                                : 'bg-plate text-ink-muted'
                             }`}
                           >
                             B Won
@@ -259,16 +259,16 @@ export function BoardView() {
                             placeholder="A"
                             value={editScoreA}
                             onChange={(e) => setEditScoreA(e.target.value)}
-                            className="h-8 w-12 border border-[#C9C7C4] bg-[#FCFCFB] text-center font-mono text-xs font-semibold tabular-nums"
+                            className="h-8 w-12 border border-hairline bg-plate text-center font-mono text-xs font-semibold tabular-nums text-ink"
                           />
-                          <span className="font-mono text-xs text-[#4F5256]">–</span>
+                          <span className="font-mono text-xs text-ink-muted">–</span>
                           <input
                             type="number"
                             inputMode="numeric"
                             placeholder="B"
                             value={editScoreB}
                             onChange={(e) => setEditScoreB(e.target.value)}
-                            className="h-8 w-12 border border-[#9DA2CF] bg-[#FCFCFB] text-center font-mono text-xs font-semibold tabular-nums text-[#1E2356]"
+                            className="h-8 w-12 border border-seal-border bg-plate text-center font-mono text-xs font-semibold tabular-nums text-seal-ink"
                           />
                         </div>
                       </div>
@@ -277,7 +277,7 @@ export function BoardView() {
                         <button
                           type="button"
                           onClick={() => setEditingMatchId(null)}
-                          className="inline-flex h-8 items-center gap-1 border border-[#C9C7C4] bg-[#FCFCFB] px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#4F5256] cursor-pointer"
+                          className="inline-flex h-8 items-center gap-1 border border-hairline bg-plate px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink-muted cursor-pointer"
                         >
                           <X className="h-3 w-3" />
                           Cancel
@@ -285,7 +285,7 @@ export function BoardView() {
                         <button
                           type="button"
                           onClick={saveEdit}
-                          className="inline-flex h-8 items-center gap-1 bg-[#16181A] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#FCFCFB] cursor-pointer"
+                          className="inline-flex h-8 items-center gap-1 bg-ink px-3 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink-inv cursor-pointer"
                         >
                           <Check className="h-3 w-3" />
                           Save
@@ -299,29 +299,29 @@ export function BoardView() {
                           <span
                             className={`truncate ${
                               m.winner === 'A'
-                                ? 'font-semibold text-[#16181A]'
-                                : 'text-[#4F5256]'
+                                ? 'font-semibold text-ink'
+                                : 'text-ink-muted'
                             }`}
                           >
                             {nameOf(m.teamA[0])} &amp; {nameOf(m.teamA[1])}
                           </span>
-                          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4F5256]">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
                             vs
                           </span>
                           <span
                             className={`truncate ${
                               m.winner === 'B'
-                                ? 'font-semibold text-[#1E2356]'
-                                : 'text-[#4F5256]'
+                                ? 'font-semibold text-seal-ink'
+                                : 'text-ink-muted'
                             }`}
                           >
                             {nameOf(m.teamB[0])} &amp; {nameOf(m.teamB[1])}
                           </span>
                         </div>
-                        <div className="mt-1 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#4F5256]">
+                        <div className="mt-1 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">
                           <span>{m.courtId ? `Court ${m.courtId}` : 'Match'}</span>
                           {hasScore && (
-                            <span className="tabular-nums font-semibold text-[#16181A]">
+                            <span className="tabular-nums font-semibold text-ink">
                               {m.scoreA}–{m.scoreB}
                             </span>
                           )}
@@ -331,7 +331,7 @@ export function BoardView() {
                       <button
                         type="button"
                         onClick={() => startEdit(m)}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#DFDDDA] bg-[#F5F4F6] text-[#4F5256] transition-colors duration-100 hover:border-[#16181A] hover:text-[#16181A] cursor-pointer"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center border border-hairline-soft bg-paper text-ink-muted transition-colors duration-100 hover:border-ink hover:text-ink cursor-pointer"
                         aria-label="Edit match"
                       >
                         <Pencil className="h-3.5 w-3.5" strokeWidth={1.75} />

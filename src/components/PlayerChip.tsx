@@ -25,14 +25,14 @@ export function PlayerChip({
   const isLocked = Boolean(player.partnerId);
 
   const toneClass = selected
-    ? 'border-[#16181A] bg-[#16181A] text-[#FCFCFB]'
+    ? 'border-ink bg-ink text-ink-inv'
     : isPairSelected
-      ? 'border-[#1E2356] bg-[#DCDDF3] text-[#1E2356]'
+      ? 'border-seal-border bg-seal text-seal-ink'
       : team === 'A'
-        ? 'border-[#DFDDDA] bg-[#FCFCFB] text-[#16181A] hover:border-[#16181A]'
+        ? 'border-hairline-soft bg-plate text-ink hover:border-ink'
         : team === 'B'
-          ? 'border-[#B9BEE0] bg-[#ECEEF9] text-[#1E2356] hover:border-[#1E2356]'
-          : 'border-[#DFDDDA] bg-[#FCFCFB] text-[#16181A] hover:border-[#16181A]';
+          ? 'border-seal-border/70 bg-seal-soft text-seal-ink hover:border-seal-border'
+          : 'border-hairline-soft bg-plate text-ink hover:border-ink';
 
   return (
     <button
@@ -51,10 +51,10 @@ export function PlayerChip({
           <span
             className={`inline-flex h-4 w-4 items-center justify-center border font-mono text-[10px] font-semibold ${
               selected
-                ? 'border-[#FCFCFB]/40 text-[#FCFCFB]'
+                ? 'border-ink-inv/40 text-ink-inv'
                 : player.tier === 'A'
-                  ? 'border-[#16181A] bg-[#16181A] text-[#FCFCFB]'
-                  : 'border-[#C9C7C4] bg-[#F5F4F6] text-[#16181A]'
+                  ? 'border-ink bg-ink text-ink-inv'
+                  : 'border-hairline bg-paper text-ink'
             }`}
           >
             {player.tier}
@@ -63,11 +63,7 @@ export function PlayerChip({
         {isLocked && (
           <span
             title={partnerName ? `Paired with ${partnerName}` : 'Paired'}
-            className={`inline-flex items-center gap-0.5 px-1 py-0.5 font-mono text-[10px] font-semibold ${
-              selected
-                ? 'bg-[#DCDDF3] text-[#1E2356]'
-                : 'border border-[#9DA2CF] bg-[#DCDDF3] text-[#1E2356]'
-            }`}
+            className="inline-flex items-center gap-0.5 border border-seal-border bg-seal px-1 py-0.5 font-mono text-[10px] font-semibold text-seal-ink"
           >
             <Link2 className="h-2.5 w-2.5" strokeWidth={2} />
           </span>
