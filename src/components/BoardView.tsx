@@ -72,8 +72,8 @@ export function BoardView() {
     const rawB = editScoreB.trim();
     const bothEmpty = rawA === '' && rawB === '';
     const validScores =
-      /^\\d+$/.test(rawA) &&
-      /^\\d+$/.test(rawB) &&
+      /^\d+$/.test(rawA) &&
+      /^\d+$/.test(rawB) &&
       Number(rawA) <= 99 &&
       Number(rawB) <= 99;
 
