@@ -745,3 +745,8 @@ input[type="number"] {
     padding-right: .55rem;
   }
 }
+
+.app-shell input[type="number"] {
+  min-height: 44px;
+  min-width: 44px;
+}
