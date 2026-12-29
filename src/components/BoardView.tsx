@@ -125,8 +125,10 @@ export function BoardView() {
         const link = document.createElement('a');
         link.href = pngUrl;
         link.download = 'minimalistpq-leaderboard.png';
+        document.body.appendChild(link);
         link.click();
-        URL.revokeObjectURL(pngUrl);
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
         showToast('Leaderboard PNG downloaded');
       }, 'image/png');
     };
