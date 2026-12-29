@@ -561,3 +561,104 @@ input[type="number"] {
   .app-header-inner { gap: .35rem; padding-left: .75rem; padding-right: .75rem; }
   .app-header nav button { padding-left: .65rem; padding-right: .65rem; }
 }
+
+
+/* Modern Athletic polish — softer surfaces, warmer rhythm, friendlier controls */
+.app-shell {
+  background:
+    radial-gradient(ellipse 75% 38% at 50% 0%, color-mix(in srgb, var(--theme-seal) 22%, transparent), transparent 72%),
+    var(--theme-paper);
+}
+
+.app-header {
+  border-color: var(--theme-hairline-soft);
+  box-shadow: 0 4px 24px rgba(20, 35, 26, .045);
+}
+
+.app-main {
+  padding-top: 1.5rem;
+}
+
+.app-main .reg-plate::before,
+.app-main .reg-plate::after {
+  display: none;
+}
+
+.app-main .reg-plate,
+.app-main .border.border-hairline.bg-plate,
+.app-main .divide-y.divide-hairline-soft.border.border-hairline.bg-plate {
+  border-color: var(--theme-hairline-soft);
+  border-radius: 20px;
+  box-shadow: 0 8px 26px rgba(20, 35, 26, .045);
+}
+
+.app-main .reg-plate {
+  padding: 1rem;
+}
+
+.app-main button {
+  border-radius: 12px;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.app-main button:not(:disabled):active {
+  transform: scale(.985);
+}
+
+.app-main button:disabled {
+  cursor: not-allowed;
+}
+
+.app-main input,
+.app-main textarea,
+.app-main select {
+  border-radius: 12px;
+  border-color: var(--theme-hairline-soft);
+}
+
+.app-main input:focus,
+.app-main textarea:focus,
+.app-main select:focus {
+  border-color: var(--theme-seal-border);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-seal) 48%, transparent);
+}
+
+.app-main .stamp-press {
+  border-radius: 12px;
+}
+
+.app-main .font-mono-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .075em;
+}
+
+.app-main section > .mb-3.flex.items-center.justify-between.border-b {
+  border-color: var(--theme-hairline-soft);
+  padding-bottom: .65rem;
+}
+
+.app-main .bg-surface-sub {
+  background: color-mix(in srgb, var(--theme-surface-sub) 72%, var(--theme-plate));
+}
+
+.app-main .divide-y > * + * {
+  border-color: var(--theme-hairline-soft);
+}
+
+.app-main .view-enter,
+.app-main .plate-enter {
+  animation-duration: 240ms;
+}
+
+@media (min-width: 768px) {
+  .app-main {
+    padding-top: 2rem;
+  }
+}
