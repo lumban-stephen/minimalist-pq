@@ -33,28 +33,28 @@
 
 :root {
   color-scheme: light;
-  --theme-paper: #f5f4f6;
-  --theme-paper-warm: #faf6f5;
-  --theme-paper-cool: #eef3ef;
-  --theme-plate: #fcfcfb;
-  --theme-surface-sub: #f8f7f8;
-  --theme-surface-hover: #ecebed;
-  --theme-surface-input: #f8f7f8;
-  --theme-surface-disabled: #e8e7e9;
-  --theme-ink: #16181a;
-  --theme-ink-hover: #2a2d31;
-  --theme-ink-inv: #fcfcfb;
-  --theme-ink-muted: #4f5256;
-  --theme-hairline: #c9c7c4;
-  --theme-hairline-soft: #dfddda;
-  --theme-hairline-dashed: #9d9a96;
-  --theme-seal: #dcddf3;
-  --theme-seal-soft: #eceef9;
-  --theme-seal-ink: #1e2356;
-  --theme-seal-border: #9da2cf;
-  --theme-team-b-btn: #1e2356;
-  --theme-team-b-btn-hover: #2d3476;
-  --theme-team-b-btn-ink: #fcfcfb;
+  --theme-paper: #f3f2e9;
+  --theme-paper-warm: #faf7ed;
+  --theme-paper-cool: #e9efe7;
+  --theme-plate: #fffef9;
+  --theme-surface-sub: #edf0e8;
+  --theme-surface-hover: #e2e8dc;
+  --theme-surface-input: #f8f8f1;
+  --theme-surface-disabled: #e6e9e1;
+  --theme-ink: #18251e;
+  --theme-ink-hover: #263c30;
+  --theme-ink-inv: #fffef9;
+  --theme-ink-muted: #5c6b60;
+  --theme-hairline: #c7cec1;
+  --theme-hairline-soft: #dfe4d9;
+  --theme-hairline-dashed: #9ba997;
+  --theme-seal: #dce9d4;
+  --theme-seal-soft: #edf4e8;
+  --theme-seal-ink: #285338;
+  --theme-seal-border: #a6c39c;
+  --theme-team-b-btn: #285c3d;
+  --theme-team-b-btn-hover: #1d4930;
+  --theme-team-b-btn-ink: #fffef9;
   --theme-warn-bg: #fdf1e6;
   --theme-warn-ink: #8a3610;
   --theme-warn-border: #c97a46;
@@ -530,4 +530,34 @@ input[type="number"] {
   --theme-dot: rgba(230, 237, 245, 0.2);
   --theme-header-bg: rgba(17, 25, 35, 0.94);
   --theme-header-board-text: #b9d8f3;
+}
+
+
+/* Modern Court Club — shared layout language across every selectable palette */
+.app-shell { background: var(--theme-paper); }
+.app-header { box-shadow: 0 1px 0 rgba(20, 35, 26, .025), 0 8px 24px rgba(20, 35, 26, .035); }
+.app-header-inner { min-height: 4.25rem; }
+.app-brand { letter-spacing: -.035em; }
+.app-main { padding-bottom: max(2.5rem, env(safe-area-inset-bottom)); }
+.app-main h1, .app-main h2 { letter-spacing: -.035em; }
+.app-main section > .mb-3.flex.items-center.justify-between.border-b { border-color: var(--theme-hairline); }
+.app-main .reg-plate,
+.app-main .border.border-hairline.bg-plate,
+.app-main .divide-y.divide-hairline-soft.border.border-hairline.bg-plate {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(22, 35, 27, .035);
+}
+.app-main button { transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease; }
+.app-main button:not(:disabled):active { transform: translateY(1px); }
+.app-main input, .app-main textarea { border-radius: 9px; }
+.app-main .stamp-press { border-radius: 10px; }
+.app-main .font-mono-label { letter-spacing: .15em; }
+.app-main .plate-enter { border-radius: 16px; }
+@media (min-width: 768px) {
+  .app-main { padding-top: 2rem; }
+}
+@media (max-width: 480px) {
+  .app-header-inner { gap: .35rem; padding-left: .75rem; padding-right: .75rem; }
+  .app-header nav button { padding-left: .65rem; padding-right: .65rem; }
 }
