@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Check, Copy, Pencil, X } from 'lucide-react';
+import { Check, Copy, Download, Pencil, X } from 'lucide-react';
 import { useSessionStore } from '../store/useSessionStore';
 import { formatSummaryText, getWinPct, sortLeaderboard } from '../utils/format';
 import type { LeaderboardSort, Match } from '../types';
@@ -56,6 +56,53 @@ export function BoardView() {
     } catch {
       showToast('Copy failed');
     }
+  };
+
+  const handleDownloadImage = () => {
+    const escapeXml = (value: string) =>
+      value.replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
+      })[char] ?? char);
+    const width = 960;
+    const rowHeight = 54;
+    const height = 190 + ranked.length * rowHeight;
+    const rows = ranked.map((p, index) => {
+      const y = 188 + index * rowHeight;
+      const pct = Math.round(getWinPct(p));
+      const diff = p.pointDiff > 0 ? `+${p.pointDiff}` : String(p.pointDiff);
+      return `
+        <line x1="40" y1="${y + 28}" x2="920" y2="${y + 28}" stroke="#d8d2c7"/>
+        <text x="48" y="${y}" font-size="20" fill="#777267">${index + 1}</text>
+        <text x="100" y="${y}" font-size="22" font-weight="600" fill="#20231f">${escapeXml(p.name)}</text>
+        <text x="590" y="${y}" text-anchor="middle" font-size="20" fill="#20231f">${p.wins}-${p.losses}</text>
+        <text x="710" y="${y}" text-anchor="middle" font-size="20" fill="#20231f">${p.gamesPlayed}</text>
+        <text x="810" y="${y}" text-anchor="middle" font-size="20" fill="#20231f">${pct}%</text>
+        <text x="900" y="${y}" text-anchor="end" font-size="20" font-weight="600" fill="#426e58">${diff}</text>`;
+    }).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+      <rect width="100%" height="100%" fill="#f3f0e8"/>
+      <rect x="0" y="0" width="${width}" height="112" fill="#20231f"/>
+      <text x="44" y="48" font-family="Arial,sans-serif" font-size="18" letter-spacing="4" fill="#d8d2c7">MINIMALISTPQ · OPEN-PLAY</text>
+      <text x="44" y="88" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#ffffff">LEADERBOARD</text>
+      <text x="916" y="88" text-anchor="end" font-family="Arial,sans-serif" font-size="18" fill="#d8d2c7">${completedMatches.length} MATCHES</text>
+      <g font-family="Arial,sans-serif">
+        <text x="48" y="154" font-size="15" letter-spacing="2" fill="#777267"># · PLAYER</text>
+        <text x="590" y="154" text-anchor="middle" font-size="15" letter-spacing="2" fill="#777267">W-L</text>
+        <text x="710" y="154" text-anchor="middle" font-size="15" letter-spacing="2" fill="#777267">GAMES</text>
+        <text x="810" y="154" text-anchor="middle" font-size="15" letter-spacing="2" fill="#777267">WIN %</text>
+        <text x="900" y="154" text-anchor="end" font-size="15" letter-spacing="2" fill="#777267">± DIFF</text>
+        ${rows}
+      </g>
+      <text x="44" y="${height - 20}" font-family="Arial,sans-serif" font-size="12" fill="#8a857a">Generated from MinimalistPQ</text>
+    </svg>`;
+    const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'minimalistpq-leaderboard.svg';
+    link.click();
+    URL.revokeObjectURL(url);
+    showToast('Leaderboard image downloaded');
   };
 
   const startEdit = (m: Match) => {
@@ -119,14 +166,25 @@ export function BoardView() {
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={handleCopy}
-          className="stamp-press inline-flex h-10 items-center gap-1.5 bg-team-b-btn px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-team-b-btn-ink hover:opacity-90 cursor-pointer"
-        >
-          {copied ? <Check className="h-3.5 w-3.5" strokeWidth={2} /> : <Copy className="h-3.5 w-3.5" strokeWidth={1.75} />}
-          {copied ? 'Copied' : 'Copy'}
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleDownloadImage}
+            className="stamp-press inline-flex h-10 w-10 items-center justify-center border border-hairline bg-plate text-ink hover:border-ink cursor-pointer"
+            title="Download leaderboard image"
+            aria-label="Download leaderboard image"
+          >
+            <Download className="h-4 w-4" strokeWidth={1.75} />
+          </button>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="stamp-press inline-flex h-10 items-center gap-1.5 bg-team-b-btn px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-team-b-btn-ink hover:opacity-90 cursor-pointer"
+          >
+            {copied ? <Check className="h-3.5 w-3.5" strokeWidth={2} /> : <Copy className="h-3.5 w-3.5" strokeWidth={1.75} />}
+            {copied ? 'Copied' : 'Copy'}
+          </button>
+        </div>
       </div>
 
       {/* Min games threshold for Win % */}
@@ -150,6 +208,41 @@ export function BoardView() {
             ))}
           </div>
         </div>
+      )}
+
+      {/* Optional performance charts */}
+      {(session.settings.showLeaderboardCharts ?? false) && ranked.length > 0 && (
+        <section className="space-y-4 border border-hairline bg-plate p-3.5">
+          <div className="flex items-center justify-between border-b border-hairline-soft pb-2">
+            <h2 className="font-mono-label text-ink">Performance charts</h2>
+            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">Top 8</span>
+          </div>
+          {([
+            { label: 'Wins', value: (p: typeof ranked[number]) => p.wins, color: 'bg-ink' },
+            { label: 'Win rate', value: (p: typeof ranked[number]) => getWinPct(p), color: 'bg-seal' },
+          ]).map((metric) => {
+            const top = ranked.slice(0, 8);
+            const max = Math.max(1, ...top.map(metric.value));
+            return (
+              <div key={metric.label} className="space-y-2">
+                <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted">{metric.label}</h3>
+                {top.map((p) => {
+                  const value = metric.value(p);
+                  const pct = metric.label === 'Win rate' ? Math.round(value) : value;
+                  return (
+                    <div key={p.id} className="grid grid-cols-[minmax(0,5.5rem)_1fr_2.5rem] items-center gap-2">
+                      <span className="truncate text-xs font-medium text-ink">{p.name}</span>
+                      <div className="h-2.5 overflow-hidden bg-surface-sub">
+                        <div className={`h-full ${metric.color}`} style={{ width: `${Math.max(0, (value / max) * 100)}%` }} />
+                      </div>
+                      <span className="text-right font-mono text-xs tabular-nums text-ink-muted">{metric.label === 'Win rate' ? `${pct}%` : value}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })}
+        </section>
       )}
 
       {/* Leaderboard Plate */}
