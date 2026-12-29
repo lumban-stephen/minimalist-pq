@@ -396,6 +396,7 @@ export function BoardView() {
                           <input
                             type="number"
                             inputMode="numeric"
+                            aria-label="Team A score"
                             placeholder="A"
                             min={0}
                             max={99}
@@ -411,6 +412,7 @@ export function BoardView() {
                           <input
                             type="number"
                             inputMode="numeric"
+                            aria-label="Team B score"
                             placeholder="B"
                             min={0}
                             max={99}
