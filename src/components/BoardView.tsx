@@ -97,12 +97,38 @@ export function BoardView() {
     </svg>`;
     const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'minimalistpq-leaderboard.svg';
-    link.click();
-    URL.revokeObjectURL(url);
-    showToast('Leaderboard image downloaded');
+    const image = new Image();
+    image.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext('2d');
+      if (!context) {
+        URL.revokeObjectURL(url);
+        showToast('Image export failed');
+        return;
+      }
+      context.drawImage(image, 0, 0);
+      canvas.toBlob((png) => {
+        URL.revokeObjectURL(url);
+        if (!png) {
+          showToast('Image export failed');
+          return;
+        }
+        const pngUrl = URL.createObjectURL(png);
+        const link = document.createElement('a');
+        link.href = pngUrl;
+        link.download = 'minimalistpq-leaderboard.png';
+        link.click();
+        URL.revokeObjectURL(pngUrl);
+        showToast('Leaderboard PNG downloaded');
+      }, 'image/png');
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      showToast('Image export failed');
+    };
+    image.src = url;
   };
 
   const startEdit = (m: Match) => {
