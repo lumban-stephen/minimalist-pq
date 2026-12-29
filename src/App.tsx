@@ -63,15 +63,16 @@ export default function App() {
   const canUndo = session.undoStack.length > 0;
 
   return (
-    <div className="min-h-[100dvh] text-ink">
+    <div className="app-shell min-h-[100dvh] text-ink">
       {/* Sticky Hairline Header */}
       <header
-        className="safe-top sticky top-0 z-30 border-b border-hairline backdrop-blur-sm"
+        className="app-header safe-top sticky top-0 z-30 border-b border-hairline backdrop-blur-sm"
         style={{ backgroundColor: 'var(--theme-header-bg)' }}
       >
-        <div className="mx-auto flex h-16 max-w-lg items-center justify-between gap-2 px-4">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink bg-plate font-mono text-[11px] font-semibold tracking-tight text-ink">
-            PQ
+        <div className="app-header-inner mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="app-brand flex min-w-0 items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink bg-ink font-mono text-[11px] font-semibold tracking-tight text-ink-inv">PQ</div>
+            <div className="hidden min-w-0 sm:block"><div className="font-semibold tracking-[-0.04em] text-ink">minimalist<span className="text-team-b-btn">pq</span></div><div className="font-mono text-[9px] uppercase tracking-[0.16em] text-ink-muted">Open-play club</div></div>
           </div>
 
           <nav
@@ -140,7 +141,7 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-lg px-4 pt-5">
+      <main className="app-main mx-auto max-w-5xl px-4 pt-6 sm:px-6 sm:pt-8">
         <div key={showSettings ? 'settings' : tab} className="view-enter">
           {showSettings ? <SettingsView /> : null}
           {!showSettings && tab === 'live' && (
