@@ -59,10 +59,16 @@ export function BoardView() {
   };
 
   const handleDownloadImage = () => {
-    const escapeXml = (value: string) =>
-      value.replace(/[&<>"']/g, (char) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
-      })[char] ?? char);
+    const escapeXml = (value: string) => {
+      const replacements: Record<string, string> = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&apos;',
+      };
+      return value.replace(/[&<>"']/g, (char) => replacements[char] ?? char);
+    };
     const width = 960;
     const rowHeight = 54;
     const height = 190 + ranked.length * rowHeight;
