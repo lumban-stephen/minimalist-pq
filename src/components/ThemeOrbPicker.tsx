@@ -7,8 +7,10 @@ interface ThemeOrbPickerProps {
   size?: 'sm' | 'md';
 }
 
-// Quarter-circle radial arc fanning down-and-left from upper-right trigger
-const ARC_RADIUS = 150;
+// Two concentric quarter-circle arcs keep the eight choices separated.
+const ORBS_PER_RING = 4;
+const INNER_ARC_RADIUS = 88;
+const OUTER_ARC_RADIUS = 160;
 const START_ANGLE_DEG = 180; // straight left
 const END_ANGLE_DEG = 90; // straight down
 
@@ -91,13 +93,13 @@ export function ThemeOrbPicker({
         aria-hidden={!open}
       >
         {THEME_LIST.map((item, idx) => {
-          const step =
-            THEME_LIST.length > 1
-              ? (START_ANGLE_DEG - END_ANGLE_DEG) / (THEME_LIST.length - 1)
-              : 0;
-          const angleRad = ((START_ANGLE_DEG - idx * step) * Math.PI) / 180;
-          const tx = Math.round(Math.cos(angleRad) * ARC_RADIUS);
-          const ty = Math.round(Math.sin(angleRad) * ARC_RADIUS);
+          const ringIndex = Math.floor(idx / ORBS_PER_RING);
+          const positionInRing = idx % ORBS_PER_RING;
+          const step = (START_ANGLE_DEG - END_ANGLE_DEG) / (ORBS_PER_RING - 1);
+          const angleRad = ((START_ANGLE_DEG - positionInRing * step) * Math.PI) / 180;
+          const radius = ringIndex === 0 ? INNER_ARC_RADIUS : OUTER_ARC_RADIUS;
+          const tx = Math.round(Math.cos(angleRad) * radius);
+          const ty = Math.round(Math.sin(angleRad) * radius);
           const isActive = item.id === theme;
 
           return (
