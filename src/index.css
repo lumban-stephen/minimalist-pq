@@ -662,3 +662,58 @@ input[type="number"] {
     padding-top: 2rem;
   }
 }
+
+
+/* Court-specific hierarchy */
+.app-main article.reg-plate > div:first-child {
+  padding: .8rem 1rem;
+  background: color-mix(in srgb, var(--theme-surface-sub) 76%, var(--theme-plate));
+}
+
+.app-main article.reg-plate form {
+  padding: 1rem;
+  background: var(--theme-surface-sub);
+}
+
+.app-main article.reg-plate > .grid {
+  border-top-color: var(--theme-hairline-soft);
+}
+
+.app-main article.reg-plate > .grid button {
+  min-height: 3rem;
+  font-family: var(--font-sans);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+
+.app-main .plate-enter.flex.items-center.justify-between {
+  border-color: var(--theme-hairline-soft);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--theme-plate) 82%, var(--theme-surface-sub));
+  box-shadow: 0 4px 16px rgba(20, 35, 26, .025);
+}
+
+.app-main .plate-enter.flex.items-center.justify-between > div:first-child > span:last-child {
+  border: 0;
+  border-radius: 999px;
+  background: var(--theme-surface-sub);
+  padding: .25rem .65rem;
+  letter-spacing: .04em;
+}
+
+.app-main .font-mono.text-\\[10px\\].uppercase,
+.app-main .font-mono.text-\\[11px\\].uppercase {
+  letter-spacing: .055em;
+}
+
+@media (max-width: 640px) {
+  .app-main {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .app-main article.reg-plate {
+    border-radius: 18px;
+  }
+}
