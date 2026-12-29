@@ -6,6 +6,10 @@ MinimalistPQ is built to be used courtside on a phone in one hand—paste a play
 
 ---
 
+## Live demo
+
+Try MinimalistPQ: [https://minimalist-pq.vercel.app/](https://minimalist-pq.vercel.app/)
+
 ## What it does
 
 - **Instant setup** — paste any numbered or plain list of players, try **Demo 12**, or fetch from a Reclub event link
