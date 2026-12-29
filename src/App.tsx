@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Undo2 } from 'lucide-react';
+import { Settings, Undo2 } from 'lucide-react';
 import { useSessionStore } from './store/useSessionStore';
 import { applyTheme, getInitialTheme, type Theme } from './utils/theme';
 import { SetupView } from './components/SetupView';
@@ -8,6 +8,7 @@ import { BoardView } from './components/BoardView';
 import { RosterView } from './components/RosterView';
 import { ToastBar } from './components/ToastBar';
 import { ThemeOrbPicker } from './components/ThemeOrbPicker';
+import { SettingsView } from './components/SettingsView';
 
 type Tab = 'live' | 'board' | 'roster';
 
@@ -20,6 +21,7 @@ export default function App() {
 
   const [tab, setTab] = useState<Tab>('live');
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
+  const [showSettings, setShowSettings] = useState(false);
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   useEffect(() => {
@@ -90,6 +92,7 @@ export default function App() {
                   type="button"
                   onClick={() => {
                     setTab(id);
+                    setShowSettings(false);
                     setSelectedPlayerId(null);
                   }}
                   aria-current={active ? 'page' : undefined}
@@ -108,6 +111,21 @@ export default function App() {
           <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
+              onClick={() => {
+                setShowSettings((open) => !open);
+                setSelectedPlayerId(null);
+              }}
+              aria-label={showSettings ? 'Close settings' : 'Open settings'}
+              aria-pressed={showSettings}
+              title="Settings"
+              className={`stamp-press stamp-press-icon flex h-10 w-10 items-center justify-center border border-hairline transition-colors cursor-pointer ${
+                showSettings ? 'bg-ink text-ink-inv' : 'bg-plate text-ink hover:bg-surface-hover'
+              }`}
+            >
+              <Settings className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+            <button
+              type="button"
               disabled={!canUndo}
               onClick={undoLast}
               className="stamp-press stamp-press-icon flex h-10 w-10 items-center justify-center border border-hairline bg-plate text-ink hover:bg-ink hover:text-ink-inv disabled:opacity-30 disabled:hover:bg-plate disabled:hover:text-ink cursor-pointer"
@@ -123,21 +141,22 @@ export default function App() {
 
       {/* Main Content */}
       <main className="mx-auto max-w-lg px-4 pt-5">
-        <div key={tab} className="view-enter">
-          {tab === 'live' && (
+        <div key={showSettings ? 'settings' : tab} className="view-enter">
+          {showSettings ? <SettingsView /> : null}
+          {!showSettings && tab === 'live' && (
             <LiveView
               selectedPlayerId={selectedPlayerId}
               onTapPlayer={handleTapPlayer}
             />
           )}
-          {tab === 'board' && <BoardView />}
-          {tab === 'roster' && <RosterView />}
+          {!showSettings && tab === 'board' && <BoardView />}
+          {!showSettings && tab === 'roster' && <RosterView />}
         </div>
       </main>
 
       {/* Floating Swap Bar / Undo Toast */}
       <ToastBar
-        selectedPlayer={tab === 'live' ? selectedPlayer : null}
+        selectedPlayer={!showSettings && tab === 'live' ? selectedPlayer : null}
         partnerName={partnerName}
         onCancelSwap={() => setSelectedPlayerId(null)}
         onUnlockSelected={handleUnlockSelected}
