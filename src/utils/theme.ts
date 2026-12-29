@@ -13,11 +13,11 @@ export interface ThemeMeta {
 export const THEME_LIST: ThemeMeta[] = [
   {
     id: 'paper',
-    label: 'Club Paper',
-    swatchBg: '#F5F4F6',
-    swatchInk: '#16181A',
-    swatchSeal: '#DCDDF3',
-    metaColor: '#F5F4F6',
+    label: 'Court Club',
+    swatchBg: '#F3F2E9',
+    swatchInk: '#18251E',
+    swatchSeal: '#DCE9D4',
+    metaColor: '#F3F2E9',
     colorScheme: 'light',
   },
   {
