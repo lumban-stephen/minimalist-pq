@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "world": "design-annual-s-plate-section",
+  "mode": "operate",
+  "platform": "web",
+  "seedReference": "seed:198d79a80bb9ef13",
+  "tokens": {
+    "colors": {
+      "paper": "#F5F4F6",
+      "paperWarm": "#FAF6F5",
+      "paperCool": "#EEF3EF",
+      "plate": "#FCFCFB",
+      "ink": "#16181A",
+      "inkMuted": "#4F5256",
+      "hairline": "#C9C7C4",
+      "hairlineSoft": "#DFDDDA",
+      "seal": "#DCDDF3",
+      "sealInk": "#1E2356",
+      "sealBorder": "#9DA2CF",
+      "warnBg": "#FDF1E6",
+      "warnInk": "#8A3610",
+      "warnBorder": "#C97A46",
+      "critBg": "#FCECEC",
+      "critInk": "#8C1D1D",
+      "critBorder": "#C66868"
+    },
+    "fonts": {
+      "sans": "Hanken Grotesk",
+      "mono": "Geist Mono"
+    }
+  }
+}

@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #f5f4f6;
+  --color-paper-warm: #faf6f5;
+  --color-paper-cool: #eef3ef;
+  --color-plate: #fcfcfb;
+  --color-ink: #16181a;
+  --color-ink-muted: #4f5256;
+  --color-hairline: #c9c7c4;
+  --color-hairline-soft: #dfddda;
+  --color-seal: #dcddf3;
+  --color-seal-ink: #1e2356;
+  --color-seal-border: #9da2cf;
+  --color-warn-bg: #fdf1e6;
+  --color-warn-ink: #8a3610;
+  --color-warn-border: #c97a46;
+  --color-crit-bg: #fcecec;
+  --color-crit-ink: #8c1d1d;
+  --color-crit-border: #c66868;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    overscroll-behavior-y: contain;
+    caret-color: var(--color-ink);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
+
+/* Uncoated near-white stock drifting subtly warm to cool sage */
+.paper-ground {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 0% 0%, #faf6f5 0%, rgba(250, 246, 245, 0) 70%),
+    radial-gradient(ellipse 85% 60% at 100% 100%, #eef3ef 0%, rgba(238, 243, 239, 0) 70%);
+  background-attachment: fixed;
+}
+
+/* Subtle registration crosshair ticks at corners of active court plates */
+.reg-plate {
+  position: relative;
+}
+
+.reg-plate::before,
+.reg-plate::after {
+  content: "+";
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  color: rgba(22, 24, 26, 0.55);
+  pointer-events: none;
+  user-select: none;
+}
+
+.reg-plate::before {
+  top: -6px;
+  left: -4px;
+}
+
+.reg-plate::after {
+  top: -6px;
+  right: -4px;
+}
+
+/* Hairline dot-matrix texture for quiet empty/setup regions */
+.dot-matrix {
+  background-image: radial-gradient(rgba(22, 24, 26, 0.22) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* Remove number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+@layer base {
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-seal);
+    color: var(--color-seal-ink);
+  }
+}
+
+/* Editorial Club Sheet motion — crisp exponential ease-out, zero bounce */
+@keyframes sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-dock {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stamp-pop {
+  0% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.view-enter {
+  animation: sheet-enter 200ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.plate-enter {
+  animation: sheet-enter 220ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.toast-enter {
+  animation: toast-dock 180ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.stamp-press {
+  transition:
+    transform 100ms cubic-bezier(0.19, 1, 0.22, 1),
+    background-color 100ms ease,
+    border-color 100ms ease,
+    color 100ms ease;
+}
+
+.stamp-press:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.stamp-press-icon:active:not(:disabled) {
+  transform: scale(0.93);
+}
+
+/* Smooth accordion disclosure using CSS grid */
+.drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 200ms cubic-bezier(0.19, 1, 0.22, 1),
+    opacity 160ms ease;
+}
+
+.drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.drawer-inner {
+  overflow: hidden;
+}
+
+/* Safe-area spacing for installed standalone PWAs */
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
