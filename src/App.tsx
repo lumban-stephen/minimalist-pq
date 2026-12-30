@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, Settings, Undo2, X } from 'lucide-react';
+import { Settings, Undo2, X } from 'lucide-react';
 import { useSessionStore } from './store/useSessionStore';
 import { applyTheme, getInitialTheme, type Theme } from './utils/theme';
 import { SetupView } from './components/SetupView';
