@@ -750,3 +750,12 @@ input[type="number"] {
   min-height: 44px;
   min-width: 44px;
 }
+
+
+/* Compact mobile header with a calm, full-height navigation drawer */
+.mobile-nav-backdrop { background: rgba(12, 20, 15, .42); animation: mobile-nav-fade 160ms ease both; }
+.mobile-nav-panel { animation: mobile-nav-slide 220ms cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes mobile-nav-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mobile-nav-slide { from { opacity: .85; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+@media (max-width: 767px) { .app-header-inner { min-height: 3.75rem; height: 3.75rem; } .app-header .app-brand { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { .mobile-nav-backdrop, .mobile-nav-panel { animation: none; } }
