@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Settings, Undo2 } from 'lucide-react';
+import { Menu, Settings, Undo2, X } from 'lucide-react';
 import { useSessionStore } from './store/useSessionStore';
 import { applyTheme, getInitialTheme, type Theme } from './utils/theme';
 import { SetupView } from './components/SetupView';
@@ -22,6 +22,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('live');
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
   const [showSettings, setShowSettings] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   useEffect(() => {
@@ -71,12 +72,21 @@ export default function App() {
       >
         <div className="app-header-inner mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="app-brand flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink bg-ink font-mono text-[11px] font-semibold tracking-tight text-ink-inv">PQ</div>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation-drawer"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink bg-ink font-mono text-[11px] font-semibold tracking-tight text-ink-inv transition-transform active:scale-95 cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : 'PQ'}
+            </button>
             <div className="hidden min-w-0 sm:block"><div className="font-semibold tracking-[-0.04em] text-ink">minimalist<span className="text-team-b-btn">pq</span></div><div className="font-mono text-[9px] uppercase tracking-[0.16em] text-ink-muted">Open-play club</div></div>
           </div>
 
           <nav
-            className="flex h-10 items-stretch divide-x divide-hairline border border-hairline bg-plate"
+            className="hidden md:flex h-10 items-stretch divide-x divide-hairline border border-hairline bg-plate"
             aria-label="Main navigation"
           >
             {(
@@ -109,7 +119,7 @@ export default function App() {
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="hidden md:flex shrink-0 items-center gap-1.5">
             <button
               type="button"
               onClick={() => {
@@ -139,6 +149,75 @@ export default function App() {
           </div>
         </div>
       </header>
+
+      {/* Mobile navigation drawer */}
+      {mobileMenuOpen && (
+        <div className="mobile-nav-layer fixed inset-0 z-50 md:hidden" id="mobile-navigation-drawer">
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={() => setMobileMenuOpen(false)}
+            className="mobile-nav-backdrop absolute inset-0 h-full w-full cursor-pointer"
+          />
+          <aside className="mobile-nav-panel safe-top safe-bottom absolute inset-y-0 left-0 flex w-[min(84vw,320px)] flex-col border-r border-hairline bg-plate px-5 pb-6 pt-5 shadow-2xl" aria-label="Navigation drawer">
+            <div className="mb-7 flex items-center justify-between">
+              <div>
+                <div className="font-semibold tracking-[-0.04em] text-ink">minimalist<span className="text-team-b-btn">pq</span></div>
+                <div className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-ink-muted">Open-play club</div>
+              </div>
+              <button type="button" onClick={() => setMobileMenuOpen(false)} aria-label="Close menu" className="flex h-11 w-11 items-center justify-center border border-hairline bg-surface-sub text-ink cursor-pointer">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="mb-2 font-mono-label text-ink-muted">Navigate</div>
+            <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
+              {([
+                { id: 'live', label: 'Live' },
+                { id: 'board', label: 'Board' },
+                { id: 'roster', label: 'Roster' },
+              ] as const).map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => {
+                    setTab(id);
+                    setShowSettings(false);
+                    setSelectedPlayerId(null);
+                    setMobileMenuOpen(false);
+                  }}
+                  aria-current={tab === id && !showSettings ? 'page' : undefined}
+                  className={`flex min-h-12 items-center justify-between rounded-xl px-4 text-left font-semibold transition-colors cursor-pointer ${tab === id && !showSettings ? 'bg-ink text-ink-inv' : 'bg-surface-sub text-ink hover:bg-surface-hover'}`}
+                >
+                  {label}
+                  <span className="font-mono text-xs opacity-60">{id === 'live' ? '01' : id === 'board' ? '02' : '03'}</span>
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setShowSettings(true);
+                  setSelectedPlayerId(null);
+                  setMobileMenuOpen(false);
+                }}
+                aria-current={showSettings ? 'page' : undefined}
+                className={`flex min-h-12 items-center gap-3 rounded-xl px-4 text-left font-semibold transition-colors cursor-pointer ${showSettings ? 'bg-ink text-ink-inv' : 'bg-surface-sub text-ink hover:bg-surface-hover'}`}
+              >
+                <Settings className="h-4 w-4" /> Settings
+              </button>
+            </nav>
+            <div className="my-6 border-t border-hairline-soft" />
+            <div className="mb-3 font-mono-label text-ink-muted">Quick actions</div>
+            <button type="button" onClick={() => { undoLast(); setMobileMenuOpen(false); }} disabled={!canUndo} className="flex min-h-12 items-center gap-3 rounded-xl border border-hairline px-4 text-left font-medium text-ink disabled:opacity-35 cursor-pointer">
+              <Undo2 className="h-4 w-4" /> Undo last action
+            </button>
+            <div className="mt-6 flex items-center justify-between">
+              <span className="font-mono-label text-ink-muted">Appearance</span>
+              <ThemeOrbPicker theme={theme} onSelectTheme={setTheme} />
+            </div>
+            <div className="mt-auto pt-8 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">MinimalistPQ · Open-play queue</div>
+          </aside>
+        </div>
+      )}
 
       {/* Main Content */}
       <main className="app-main mx-auto max-w-5xl px-4 pt-6 sm:px-6 sm:pt-8">
